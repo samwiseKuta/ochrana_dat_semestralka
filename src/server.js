@@ -14,6 +14,104 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
 
 // ====================================================================
+// Rockstorm data api
+// ====================================================================
+
+// 1. GET /api/venues - Retrieve all festival stages
+app.get('/api/venues', (req, res) => {
+    db.all('SELECT * FROM venues ORDER BY capacity DESC', [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
+});
+
+// 2. GET /api/genres - Retrieve list of unique genres
+app.get('/api/genres', (req, res) => {
+    db.all('SELECT DISTINCT genre FROM performers ORDER BY genre ASC', [], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows.map(r => r.genre));
+    });
+});
+
+// 3. GET /api/performers - Search and list performers
+app.get('/api/performers', (req, res) => {
+    const search = req.query.search ? `%${req.query.search}%` : '%';
+    const sql = `
+        SELECT * FROM performers 
+        WHERE name LIKE ? OR genre LIKE ? 
+        ORDER BY name ASC
+    `;
+    db.all(sql, [search, search], (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
+});
+
+// 4. GET /api/schedule - Filter festival events by date, venue, or genre
+app.get('/api/schedule', (req, res) => {
+    const { date, venueId, genre } = req.query;
+    let sql = `
+        SELECT 
+            e.id, 
+            e.event_date, 
+            e.event_time, 
+            e.duration_minutes, 
+            e.title,
+            v.name AS venue_name, 
+            v.type AS venue_type,
+            p.name AS performer_name, 
+            p.genre
+        FROM events e
+        JOIN venues v ON e.venue_id = v.id
+        JOIN performers p ON e.performer_id = p.id
+        WHERE 1=1
+    `;
+    const params = [];
+
+    if (date) {
+        sql += ' AND e.event_date = ?';
+        params.push(date);
+    }
+    if (venueId) {
+        sql += ' AND e.venue_id = ?';
+        params.push(venueId);
+    }
+    if (genre) {
+        sql += ' AND p.genre = ?';
+        params.push(genre);
+    }
+
+    sql += ' ORDER BY e.event_date ASC, e.event_time ASC';
+
+    db.all(sql, params, (err, rows) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json(rows);
+    });
+});
+
+// 5. POST /api/login - Basic authentication check
+app.post('/api/login', (req, res) => {
+    const { username, password } = req.body;
+    if (!username || !password) {
+        return res.status(400).json({ error: 'Username and password required' });
+    }
+
+    db.get('SELECT id, username, role, salary FROM users WHERE username = ?', [username], (err, user) => {
+        if (err) return res.status(500).json({ error: err.message });
+        if (!user) return res.status(401).json({ error: 'Invalid credentials' });
+
+        res.json({
+            message: 'Authentication successful',
+            user: {
+                id: user.id,
+                username: user.username,
+                role: user.role
+            }
+        });
+    });
+});
+
+// ====================================================================
 // 1. REFLECTED XSS ROUTE
 // ====================================================================
 app.get('/search', (req, res) => {

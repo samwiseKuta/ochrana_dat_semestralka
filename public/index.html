@@ -1,83 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NetCorp Employee Intranet</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROCKSTORM 2027</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="container nav-content">
-            <h1 class="logo">NetCorp <span>Intranet</span></h1>
-            <nav>
-                <a href="#">Home</a>
-                <a href="#directory">Directory</a>
-                <a href="#tools">IT Tools</a>
-            </nav>
-        </div>
+  <div class="app-shell">
+    
+    <!-- Navigation Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="logo" onclick="switchTab('hero')">
+          ROCK<span>STORM</span>
+          <small>2027 FESTIVAL</small>
+        </button>
+
+        <nav class="desktop-nav">
+          <button onclick="switchTab('schedule')">Schedule</button>
+          <button onclick="switchTab('artists')">Lineup</button>
+          <button onclick="switchTab('stages')">Stages</button>
+          <button onclick="switchTab('login')">Login</button>
+        </nav>
+
+        <button class="header-cta" onclick="switchTab('schedule')">
+          Program &rarr;
+        </button>
+      </div>
     </header>
 
-    <main class="container">
-        <div class="welcome-banner">
-            <h2>Welcome back, Employee.</h2>
-            <p>Use this portal to search records, contact IT, and utilize network tools. <em>(Note: This environment is intentionally insecure for demonstration purposes.)</em></p>
+    <main>
+      <!-- HERO VIEW -->
+      <section id="view-hero" class="hero">
+        <div class="hero-photo"></div>
+        <div class="hero-noise"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> Live in Prague</div>
+          <h1>ROCK<em>STORM</em></h1>
+          <div class="event-meta">
+            <div>
+              <small>DATES</small>
+              <strong>June 12 – 14, 2027</strong>
+            </div>
+            <div>
+              <small>LOCATION</small>
+              <strong>Praha, Letiště Letňany</strong>
+            </div>
+          </div>
+          <button class="primary-cta" onclick="switchTab('schedule')">
+            Explore Program &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- SCHEDULE VIEW -->
+      <section id="view-schedule" class="content-page" style="display: none;">
+        <div class="page-heading">
+          <div class="section-kicker">Live Program</div>
+          <h1>SCHEDULE</h1>
         </div>
 
-        <div class="grid-layout">
-            <!-- Feature 1: Search (Reflected XSS) -->
-            <section class="card" id="search">
-                <div class="card-header">
-                    <h3>Document Search</h3>
-                    <span class="vuln-tag">Reflected XSS</span>
-                </div>
-                <p class="description">Search the intranet for company documents. The search term is reflected directly back to the user without sanitization.</p>
-                
-                <form id="form-search" action="/search" method="GET">
-                    <div class="input-group">
-                        <input type="text" name="q" placeholder="Enter search term (e.g., <script>alert(1)</script>)" required>
-                        <button type="submit">Search</button>
-                    </div>
-                </form>
-                <div id="search-results" class="results-area hidden"></div>
-            </section>
-
-            <!-- Feature 2: User Lookup (SQL Injection) -->
-            <section class="card" id="directory">
-                <div class="card-header">
-                    <h3>Employee Directory</h3>
-                    <span class="vuln-tag">SQL Injection</span>
-                </div>
-                <p class="description">Look up employee details by their User ID. The backend queries the SQLite database by concatenating this input directly.</p>
-                
-                <form id="form-sqli" action="/api/user" method="GET">
-                    <div class="input-group">
-                        <input type="text" name="id" placeholder="Enter User ID (e.g., 1 OR 1=1)" required>
-                        <button type="submit">Lookup</button>
-                    </div>
-                </form>
-                <div id="sqli-results" class="results-area hidden"></div>
-            </section>
-
-            <!-- Feature 3: Network Diagnostics (Command Injection) -->
-            <section class="card" id="tools">
-                <div class="card-header">
-                    <h3>Network Diagnostic Tool</h3>
-                    <span class="vuln-tag">Command Injection</span>
-                </div>
-                <p class="description">Check connectivity to external servers. The backend passes this IP directly to the system's underlying shell ping command.</p>
-                
-                <form id="form-cmd" action="/api/ping" method="POST">
-                    <div class="input-group">
-                        <input type="text" name="ip" placeholder="Enter IP (e.g., 8.8.8.8; ls -la)" required>
-                        <button type="submit">Ping</button>
-                    </div>
-                </form>
-                <div id="cmd-results" class="results-area hidden"></div>
-            </section>
+        <div class="day-switcher">
+          <button id="day-2027-06-12" class="active" onclick="setDay('2027-06-12')">
+            FRI 12 <small>JUN 2027</small>
+          </button>
+          <button id="day-2027-06-13" onclick="setDay('2027-06-13')">
+            SAT 13 <small>JUN 2027</small>
+          </button>
+          <button id="day-2027-06-14" onclick="setDay('2027-06-14')">
+            SUN 14 <small>JUN 2027</small>
+          </button>
         </div>
+
+        <div class="filters">
+          <div>
+            <label for="filter-venue">Stage</label>
+            <select id="filter-venue" onchange="loadSchedule()">
+              <option value="">All Stages</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-genre">Genre</label>
+            <select id="filter-genre" onchange="loadSchedule()">
+              <option value="">All Genres</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="schedule" id="schedule-container">
+          <!-- Dynamically filled by JS -->
+        </div>
+      </section>
+
+      <!-- LINEUP VIEW -->
+      <section id="view-artists" class="content-page wide-page" style="display: none;">
+        <div class="page-heading">
+          <div class="section-kicker">Performers</div>
+          <h1>LINEUP</h1>
+        </div>
+
+        <div class="artist-search">
+          <input type="text" id="artist-search-input" placeholder="Search band or genre..." oninput="loadArtists()">
+        </div>
+
+        <div class="artist-grid" id="artist-grid-container">
+          <!-- Dynamically filled by JS -->
+        </div>
+      </section>
+
+      <!-- STAGES VIEW -->
+      <section id="view-stages" class="content-page wide-page" style="display: none;">
+        <div class="page-heading">
+          <div class="section-kicker">Festival Grounds</div>
+          <h1>STAGES</h1>
+        </div>
+
+        <div class="stage-grid" id="stage-grid-container">
+          <!-- Dynamically filled by JS -->
+        </div>
+      </section>
+
+      <!-- LOGIN VIEW -->
+      <section id="view-login" class="content-page auth-page" style="display: none;">
+        <div class="page-heading">
+          <div class="section-kicker">Portal Access</div>
+          <h1>LOGIN</h1>
+        </div>
+
+        <form class="auth-form" onsubmit="handleLogin(event)">
+          <label>
+            Username
+            <input type="text" id="login-username" required placeholder="admin">
+          </label>
+          <label>
+            Password
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </label>
+          <button type="submit" class="primary-cta">Sign In &rarr;</button>
+          <div id="login-message"></div>
+        </form>
+      </section>
     </main>
+  </div>
 
-    <script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
