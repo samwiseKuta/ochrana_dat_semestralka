@@ -1,12 +1,34 @@
 // scripts/init-db.js
 const sqlite3 = require('sqlite3').verbose();
+const fs = require('fs');
 const path = require('path');
+const {XMLParser} = require('fast-xml-parser');
 
 const dbPath = path.join(__dirname, '../database.sqlite');
+const xmlPath = path.join(__dirname, '../src/db/festival.xml');
 const db = new sqlite3.Database(dbPath);
 
+console.log("Looking for xml data at:",xmlPath);
+const xmlData = fs.readFileSync(xmlPath, 'utf8');
+console.log("Found file, reading data");
+const parser = new XMLParser({
+    ignoreAttributes: false,
+    attributeNamePrefix: '@_',
+    isArray: (name) => ['user','venue', 'performer', 'event'].includes(name)
+});
+
+const parsed = parser.parse(xmlData);
+const festival = parsed.festival;
+const venues = festival.venues?.venue || [];
+const performers = festival.performers?.performer || [];
+const events = festival.program?.event || [];
+const users = festival.users?.user || [];
+
 db.serialize(() => {
-    // Create the table
+// Enable foreign key support
+    db.run(`PRAGMA foreign_keys = ON`);
+
+    // 2. Create tables
     db.run(`CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         username TEXT,
@@ -15,45 +37,90 @@ db.serialize(() => {
         salary INTEGER
     )`);
 
-    // Clear existing data so we can safely re-run this script
+    db.run(`CREATE TABLE IF NOT EXISTS venues (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        type TEXT NOT NULL,
+        capacity INTEGER NOT NULL
+    )`);
+
+    db.run(`CREATE TABLE IF NOT EXISTS performers (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        genre TEXT NOT NULL
+    )`);
+
+    db.run(`CREATE TABLE IF NOT EXISTS events (
+        id TEXT PRIMARY KEY,
+        venue_id TEXT NOT NULL,
+        performer_id TEXT NOT NULL,
+        event_date TEXT NOT NULL,
+        event_time TEXT NOT NULL,
+        duration_minutes INTEGER NOT NULL,
+        title TEXT NOT NULL,
+        FOREIGN KEY (venue_id) REFERENCES venues(id) ON DELETE CASCADE,
+        FOREIGN KEY (performer_id) REFERENCES performers(id) ON DELETE CASCADE
+    )`);
+
+    // 3. Clear existing data so we can safely re-run this script
+    db.run(`DELETE FROM events`);
+    db.run(`DELETE FROM performers`);
+    db.run(`DELETE FROM venues`);
     db.run(`DELETE FROM users`);
 
-    // Prepare the insertion statement
-    const insertStmt = db.prepare(`INSERT INTO users (username, role, password_hash, salary) VALUES (?, ?, ?, ?)`);
-    
-    // Define the employees
-    const employees = [
-        // Original targets
-        { user: 'admin', role: 'administrator', hash: 'bcrypt_hash_super_secret_xyz', salary: 150000 },
-        { user: 'jdoe', role: 'employee', hash: 'bcrypt_hash_password123', salary: 60000 },
-        { user: 'asmith', role: 'employee', hash: 'bcrypt_hash_qwerty', salary: 62000 },
-        
-        // 15 New Dummies
-        { user: 'bjohnson', role: 'hr', hash: 'bcrypt_hash_summer2026', salary: 68000 },
-        { user: 'ewilliams', role: 'it_support', hash: 'bcrypt_hash_changeme', salary: 55000 },
-        { user: 'mbrown', role: 'manager', hash: 'bcrypt_hash_bossman99', salary: 95000 },
-        { user: 'djones', role: 'employee', hash: 'bcrypt_hash_djones1', salary: 52000 },
-        { user: 'sgavira', role: 'employee', hash: 'bcrypt_hash_sunshine', salary: 48000 },
-        { user: 'csmith', role: 'employee', hash: 'bcrypt_hash_csmith', salary: 61000 },
-        { user: 'rwilson', role: 'accountant', hash: 'bcrypt_hash_ledger26', salary: 74000 },
-        { user: 'klee', role: 'employee', hash: 'bcrypt_hash_klee2026', salary: 58000 },
-        { user: 'twalker', role: 'manager', hash: 'bcrypt_hash_walkitout', salary: 92000 },
-        { user: 'hmartin', role: 'employee', hash: 'bcrypt_hash_coffee123', salary: 49000 },
-        { user: 'nwhite', role: 'it_support', hash: 'bcrypt_hash_admin123', salary: 57000 },
-        { user: 'pgarcia', role: 'employee', hash: 'bcrypt_hash_pgarcia', salary: 51000 },
-        { user: 'lclark', role: 'hr', hash: 'bcrypt_hash_hiringnow', salary: 65000 },
-        { user: 'mrodriguez', role: 'employee', hash: 'bcrypt_hash_soccerfan', salary: 53000 },
-        { user: 'jtaylor', role: 'manager', hash: 'bcrypt_hash_jtaylor', salary: 97000 }
-    ];
+// 4. Insert Users
+    const userStmt = db.prepare(`
+        INSERT INTO users (username, role, password_hash, salary)
+        VALUES (?,?,?,?)
+`);
 
-    // Loop through the array and execute the prepared statement for each
-    employees.forEach(emp => {
-        insertStmt.run(emp.user, emp.role, emp.hash, emp.salary);
+users.forEach((u)=>{
+userStmt.run(u.username,u.role,u.passwordHash,Number(u.salary));
+});
+
+userStmt.finalize();
+
+// 5. Insert Venues
+    const venueStmt = db.prepare(`
+        INSERT INTO venues (id, name, type, capacity)
+        VALUES (?, ?, ?, ?)
+    `);
+    venues.forEach((v) => {
+        venueStmt.run(v['@_id'], v.name, v.type, Number(v.capacity));
     });
+    venueStmt.finalize();
 
-    insertStmt.finalize();
+    // 6. Insert Performers
+    const perfStmt = db.prepare(`
+        INSERT INTO performers (id, name, genre)
+        VALUES (?, ?, ?)
+    `);
+    performers.forEach((p) => {
+        perfStmt.run(p['@_id'], p.name, p.genre);
+    });
+    perfStmt.finalize();
 
-    console.log(`Database initialized and seeded with ${employees.length} users at:`, dbPath);
+    // 7. Insert Events
+    const eventStmt = db.prepare(`
+        INSERT INTO events (id, venue_id, performer_id, event_date, event_time, duration_minutes, title)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+    `);
+    events.forEach((e) => {
+        eventStmt.run(
+            e['@_id'],
+            e['@_venueRef'],
+            e['@_performerRef'],
+            e.date,
+            e.time,
+            Number(e.duration),
+            e.title
+        );
+    });
+    eventStmt.finalize();
+
+console.log(
+`Database initialized with ${users.length} users, ${venues.length} venues, ${performers.length} performers, and ${events.length} events`,
+);
 });
 
 db.close();
