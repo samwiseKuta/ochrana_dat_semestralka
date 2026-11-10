@@ -1,0 +1,485 @@
+@import url("lib/lib.css");
+
+/* =====================================
+   EXPLORE SECTION
+   ===================================== */
+
+.explore-section {
+    color: #fff;
+    padding: 60px 20px;
+}
+
+
+
+.explore-heading {
+    margin-bottom: 35px;
+}
+
+.explore-heading > p {
+    color: #ff004f;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.explore-heading h2 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+
+
+.explore-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+
+.explore-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 110px;
+    padding: 25px 12px 12px;
+
+    background-color: #111;
+    border: 1px solid #292929;
+
+    text-decoration: none;
+    color: #fff;
+
+    transition: border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+
+
+.card-number {
+    position: absolute;
+    top: 7px;
+    left: 12px;
+
+    color: #ff004f;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+
+
+.explore-card img {
+    width: 95px;
+    height: 85px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+
+
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-info h3 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin: 0 0 5px;
+}
+
+.card-info p {
+    color: #999;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+
+.card-arrow {
+    color: #ff004f;
+    font-size: 2rem;
+    padding: 0 8px;
+    transition: transform 0.3s ease;
+}
+
+
+
+.explore-card:hover {
+    border-color: #ff004f;
+    background-color: #191919;
+}
+
+.explore-card:hover .card-arrow {
+    transform: translateX(6px);
+}
+
+
+
+
+
+@media (min-width: 992px) {
+
+    .explore-section {
+        padding: 90px 5%;
+    }
+
+    .explore-heading {
+        max-width: 1000px;
+        margin: 0 auto 50px;
+    }
+
+
+    .explore-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+
+    .explore-card {
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+        padding: 35px 15px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        position: relative;
+    }
+
+
+    .explore-card img {
+        width: 100%;
+        height: 55%;
+        object-fit: cover;
+    }
+
+
+    .card-info {
+        flex: 1;
+    }
+
+    .card-info h3 {
+        font-size: 1.8rem;
+    }
+
+
+    .card-arrow {
+        position: absolute;
+        right: 15px;
+        bottom: 15px;
+    }
+
+
+    .card-number {
+        top: 12px;
+        left: 15px;
+    }
+}
+/* =========================================
+   HERO SECTION
+   ========================================= */
+
+.hero-section {
+    padding: 190px 20px 120px;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.85)
+    );
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+
+
+.hero-anniversary {
+    color: #ccc;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+
+
+.hero-section h1 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 5rem);
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin: 0 0 25px;
+}
+
+.hero-section h1 span {
+    color: #ff004f;
+}
+
+
+
+.hero-details {
+    border-left: 2px solid #ff004f;
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.hero-details p {
+    color: #999;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 5px;
+}
+
+.hero-details h3 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+
+
+.hero-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 20px;
+    background: #ff004f;
+    color: #fff;
+    text-decoration: none;
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.hero-button:hover {
+    background: #d90042;
+}
+
+.hero-button span {
+    font-family: Arial, sans-serif;
+    font-size: 1.8rem;
+}
+
+
+/* =========================================
+   EXPLORE SECTION
+   ========================================= */
+
+.explore-section {
+    background-color: #000;
+    color: #fff;
+    padding: 60px 20px;
+}
+
+.explore-heading {
+    margin-bottom: 35px;
+}
+
+.explore-heading > p {
+    color: #ff004f;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.explore-heading h2 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+
+
+.explore-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+
+.explore-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 110px;
+    padding: 25px 12px 12px;
+    background-color: #111;
+    border: 1px solid #292929;
+    text-decoration: none;
+    color: #fff;
+    transition: border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+
+
+.card-number {
+    position: absolute;
+    top: 7px;
+    left: 12px;
+    color: #ff004f;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+
+
+.explore-card img {
+    width: 95px;
+    height: 85px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+
+
+.card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.card-info h3 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin: 0 0 5px;
+}
+
+.card-info p {
+    color: #999;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+
+.card-arrow {
+    color: #ff004f;
+    font-size: 2rem;
+    padding: 0 8px;
+    transition: transform 0.3s ease;
+}
+
+.explore-card:hover {
+    border-color: #ff004f;
+    background-color: #191919;
+}
+
+.explore-card:hover .card-arrow {
+    transform: translateX(6px);
+}
+
+
+/* =========================================
+   DESKTOP
+   ========================================= */
+
+
+
+@media screen and (min-width: 992px) {
+    .hero-button {
+    display: inline-flex;
+    width: fit-content;
+    padding: 18px 60px;
+  }
+
+   .explore-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 25px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .explore-card {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+        padding: 45px 25px;
+
+        box-sizing: border-box;
+    }
+
+
+    .card-number {
+        position: absolute;
+        top: 15px;
+        left: 20px;
+    }
+
+
+    .explore-card img {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+
+
+    .card-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .card-info h3 {
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+    }
+
+    .card-info p {
+        font-size: 0.65rem;
+    }
+
+
+    .card-arrow {
+        position: absolute;
+        right: 20px;
+        bottom: 15px;
+    }
+    .hero-section {
+       padding-left: 8%;
+        padding-right: 8%;
+    }
+}

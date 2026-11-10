@@ -1,0 +1,185 @@
+@import url("lib/lib.css");
+
+/* ==================================
+   ZÁKLADNÍ NASTAVENÍ
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* ==================================
+   HLAVNÍ OBSAH
+================================== */
+
+main {
+    min-height: 100%;
+    background-color: #000;
+}
+main section{
+    background-color: #000;
+}
+
+/* ==================================
+   HLAVIČKA STRÁNKY
+================================== */
+
+main section:first-child {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
+main section:first-child p:first-child {
+    color: #e63939;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+main section:first-child h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+main section:first-child p:last-child {
+    color: #aaa;
+    font-size: 15px;
+}
+
+/* ==================================
+   SEZNAM INFORMACÍ
+================================== */
+
+main section:nth-child(2) {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    border-top: 1px solid #444;
+}
+
+/* ==================================
+   JEDNOTLIVÉ INFORMACE
+================================== */
+
+main section:nth-child(2) > div {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 30px 20px 30px 75px;
+    min-height: 140px;
+    border-bottom: 1px solid #333;
+    transition: background-color 0.2s ease;
+}
+
+main section:nth-child(2) > div:hover {
+    background-color: #1b1b1b;
+}
+
+/* ==================================
+   ČÍSLO INFORMACE
+================================== */
+
+main section:nth-child(2) > div > p:first-child {
+    position: absolute;
+    left: 20px;
+    top: 30px;
+    color: #e63939;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ==================================
+   NADPIS INFORMACE
+================================== */
+
+main section:nth-child(2) > div > p:nth-child(2) {
+    color: #fff;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* ==================================
+   POPIS INFORMACE
+================================== */
+
+main section:nth-child(2) > div > p:nth-child(3) {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 700px;
+}
+
+/* ==================================
+   ODKAZY
+================================== */
+
+main section:nth-child(2) a {
+    color: #e63939;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+main section:nth-child(2) a:hover {
+    color: #ff7777;
+    text-decoration: underline;
+}
+
+/* ==================================
+   ZVÝRAZNĚNÝ TEXT
+================================== */
+
+main section:nth-child(2) strong {
+    color: #fff;
+    font-weight: bold;
+}
+
+/* ==================================
+   RESPONZIVITA
+================================== */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 0px 0px;
+        max-width: 900px;
+    }
+
+    main section:first-child h1 {
+        font-size: 27px;
+    }
+
+    main section:first-child p:last-child {
+        font-size: 13px;
+    }
+
+    main section:nth-child(2) > div {
+        padding: 25px 12px 25px 60px;
+        min-height: 130px;
+    }
+
+    main section:nth-child(2) > div > p:first-child {
+        left: 12px;
+        top: 25px;
+        font-size: 19px;
+    }
+
+    main section:nth-child(2) > div > p:nth-child(2) {
+        font-size: 18px;
+    }
+
+    main section:nth-child(2) > div > p:nth-child(3) {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}

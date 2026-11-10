@@ -1,0 +1,263 @@
+@import url("lib/lib.css");
+/* ==================================
+   ZÁKLADNÍ NASTAVENÍ
+================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* ==================================
+   HLAVNÍ OBSAH
+================================== */
+
+main {
+    min-height: 100%;
+    background-color: #000;
+    color: #fff;
+}
+
+
+
+main section {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: #000;
+}
+
+/* ==================================
+   NADPIS A POČÍTADLO
+================================== */
+
+main section:first-child {
+    text-align: center;
+    margin: 0 auto;
+}
+
+main section:first-child > p:first-child {
+    color: #e63939;
+    font-size: 16px;
+    margin: 0 0 10px 0;
+}
+
+main section:first-child h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin: 0 0 15px 0;
+}
+
+#scheduleCount {
+    color: #aaa;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ==================================
+   SEZNAM HARMONOGRAMU
+================================== */
+
+main section:nth-child(2) {
+    margin: 0 auto;
+}
+
+#scheduleList {
+    list-style: none;
+    max-width: 900px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #444;
+}
+
+/* ==================================
+   JEDNOTLIVÁ POLOŽKA
+================================== */
+
+#scheduleList li {
+    list-style: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+#scheduleList li:hover {
+    background-color: #1b1b1b;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 125px;
+    padding: 20px 15px;
+    border-bottom: 1px solid #333;
+}
+
+/* ==================================
+   ČAS
+================================== */
+
+#scheduleList .time {
+    width: 85px;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* ==================================
+   ČASOVÁ OSA
+================================== */
+
+#scheduleList .timeline {
+    width: 25px;
+    height: 80px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+
+
+#scheduleList .timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background-color: #555;
+    transform: translateX(-50%);
+}
+
+
+
+#scheduleList .timeline::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    background-color: #e63939;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px rgba(230, 57, 57, 0.5);
+}
+
+/* ==================================
+   INFORMACE O VYSTOUPENÍ
+================================== */
+
+#scheduleList .event-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-left: 15px;
+}
+
+#scheduleList .event-meta {
+    color: #aaa;
+    font-size: 13px;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#scheduleList .event-info h3 {
+    color: #fff;
+    font-size: 20px;
+    margin: 0 0 5px 0;
+}
+
+#scheduleList .genre {
+    color: #999;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ==================================
+   TLAČÍTKO ODSTRANĚNÍ
+================================== */
+
+#scheduleList .remove-btn {
+    background: transparent;
+    border: 1px solid #e63939;
+    color: #e63939;
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+#scheduleList .remove-btn:hover {
+    background-color: #e63939;
+    color: #fff;
+}
+
+/* ==================================
+   PRÁZDNÝ HARMONOGRAM
+================================== */
+
+#scheduleList:empty::after {
+    content: "Zatím nemáš uložená žádná vystoupení.";
+    display: block;
+    text-align: center;
+    color: #888;
+    padding: 50px 20px;
+    font-size: 15px;
+}
+
+/* ==================================
+   RESPONZIVITA
+================================== */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 0px 0px;
+        max-width: 900px;
+    }
+
+    main section:first-child h1 {
+        font-size: 27px;
+    }
+
+    #scheduleList .schedule-item {
+        padding: 15px 8px;
+        min-height: 110px;
+    }
+
+    #scheduleList .time {
+        width: 60px;
+        font-size: 14px;
+    }
+
+    #scheduleList .timeline {
+        width: 20px;
+        height: 70px;
+    }
+
+    #scheduleList .event-info {
+        padding-left: 10px;
+    }
+
+    #scheduleList .event-info h3 {
+        font-size: 16px;
+    }
+
+    #scheduleList .event-meta,
+    #scheduleList .genre {
+        font-size: 12px;
+    }
+
+    #scheduleList .remove-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 19px;
+    }
+}

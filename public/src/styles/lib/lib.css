@@ -1,0 +1,420 @@
+/* ==========================================================================
+   ZÁKLADNÍ NASTAVENÍ (RESET)
+   ========================================================================== */
+
+body {
+    font-family: 'Arial', sans-serif; 
+    background-color: #000; 
+    color: #fff;
+}
+
+main {
+    background-image: url('../../assets/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ==========================================================================
+   HLAVIČKA - ZÁKLADNÍ (MOBILNÍ) ZOBRAZENÍ
+   ========================================================================== */
+header {
+    background-color: #000000; 
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 1rem 1.5rem; 
+    border-bottom: 1px solid #1a1a1a;
+    position: relative;
+}
+
+
+.logo-wrapper a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-wrapper h1 {
+    font-size: 1.5rem; 
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #fff;
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 0px;
+}
+
+.logo-wrapper h1 span {
+    color: #ff004f; 
+}
+
+.logo-wrapper p {
+    font-size: 0.6rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 0.3rem;
+}
+.logo-wrapper a::after {
+    content: none !important;
+    display: none;
+}
+
+.menu-toggle {
+    background-color: #ff004f; 
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: #fff;
+}
+
+
+
+header nav {
+    display: none; 
+    flex-direction: column;
+    position: absolute;
+    top: 100%; 
+    left: 0;
+    width: 100%;
+    background-color: #000000;
+    padding: 0;
+    z-index: 100;
+    border-bottom: 2px solid #1a1a1a;
+}
+
+
+header nav.active {
+    display: flex;
+}
+
+header nav a {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid #1a1a1a; 
+    transition: color 0.2s ease;
+}
+
+
+header a:not(.cta-btn)::after {
+    content: '→';
+    color: #555;
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+
+
+header nav a.cta-btn {
+    background-color: #ff004f;
+    color: #fff;
+    border-bottom: none; 
+}
+
+
+header nav a.cta-btn::after {
+    content: '→';
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   DESKTOPOVÉ ZOBRAZENÍ (Media Query)
+   ========================================================================== */
+@media (min-width: 992px) {
+    header {
+        padding: 0 2rem;
+        height: 80px; 
+    }
+
+    .logo-wrapper h1 {
+        font-size: 2rem;
+    }
+
+
+    .menu-toggle {
+        display: none;
+    }
+
+    
+    header nav {
+        display: flex; 
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        padding: 0;
+        border: none;
+        gap: 2rem; 
+    }
+
+    header nav a {
+        padding: 0; 
+        border: none; 
+        font-size: 0.85rem;
+    }
+
+   
+    header nav a:not(.cta-btn)::after {
+        content: none;
+    }
+
+    
+    header nav a.cta-btn {
+        display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    padding: 17px 20px;
+
+    font-size: 0.85rem;
+    line-height: 1.2;
+
+    flex-shrink: 0;
+    }
+}
+
+/* ==========================================================================
+    PATIČKA - ZÁKLADNÍ (MOBILNÍ) ZOBRAZENÍ
+   ========================================================================== */
+/* =========================================
+   ROZLOŽENÍ CELÉ STRÁNKY
+   ========================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* =========================================
+   PATIČKA
+   ========================================= */
+
+footer {
+    width: 100%;
+    background-color: #171717;
+    color: #ffffff;
+    margin-top: auto;
+    padding: 35px 20px 15px;
+    box-sizing: border-box;
+}
+
+
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+}
+
+
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+     align-items: center;
+    text-align: center;
+}
+
+.footer-brand h2 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 900;
+}
+
+.footer-brand h2 span {
+    color: #ff004f;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: #aaaaaa;
+}
+
+.footer-brand .highlight {
+    color: #ff004f;
+    font-weight: bold;
+}
+
+
+
+footer .footer-nav {
+    display: flex;
+    flex-direction: column;
+    position: static;
+    width: 100%;
+    padding: 0;
+    gap: 25px;
+    background: transparent;
+    border: none;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-col h3 {
+    margin: 0;
+    color: #ff004f;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.footer-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+
+
+footer .footer-nav a {
+    display: inline-block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #bbbbbb;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: normal;
+    text-transform: none;
+    transition: color 0.2s ease;
+}
+
+footer .footer-nav a::after {
+    content: none;
+}
+
+footer .footer-nav a:hover {
+    color: #ff004f;
+}
+
+footer .footer-nav a.footer-cta {
+    color: #ff004f;
+    font-weight: bold;
+}
+
+
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding-top: 15px;
+    border-top: 1px solid #333333;
+    text-align: center;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #777777;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   DESKTOP
+   ========================================= */
+
+@media (min-width: 992px) {
+
+
+    .footer-content {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: left;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 50px;
+    }
+
+
+    .footer-brand {
+        align-items: flex-start;
+        text-align: left;
+        flex: 1;
+    }
+
+
+    footer .footer-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: flex-end;
+        gap: 50px;
+        width: auto;
+        flex: 2;
+    }
+
+
+    .footer-col {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .footer-col ul {
+        align-items: flex-start;
+    }
+
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 35px auto 0;
+        text-align: center;
+        width: 100%;
+    }
+}

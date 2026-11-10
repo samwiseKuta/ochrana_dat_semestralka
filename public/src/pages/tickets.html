@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/tickets.css">
+    <title>Listky</title>
+    <script src="../js/tickets.js" defer></script>
+</head>
+<body>
+      <header>
+        <div class="logo-wrapper">
+        <a href="../../index.html">
+            <h1>ROCK<span>STORM</span></h1>
+            <p>10 years</p>
+        </a>
+    </div>
+       <button class="menu-toggle" aria-label="Otevřít menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav class="navMenu">
+        <a href="program.html">Program</a>
+        <a href="lineup.html">Účinkující</a>
+        <a href="stage.html">Stage</a>
+        <a href="info.html">Info</a>
+        <a href="schedule.html">Můj harmonogram</a>
+        <a href="login.html">Přihlášení</a>
+        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
+    </nav>
+    </header>
+    <main>
+    <section>
+        <p>Oficiální vstupenky</p>
+        <h1>BUĎ U TOHO.</h1>
+        <p>Vyber si vstupenku. Zbytek už bude hlasitý.</p>
+    </section>
+
+    <section>
+        <form id="ticketForm">
+
+            <ul>
+    <li>
+        <input type="radio" id="jednodenni"
+            name="ticketType" value="Jednodenní"
+            data-price="1890" checked>
+        <label for="jednodenni">Jednodenní</label>
+        <span>Cena: 1 890 Kč</span>
+    </li>
+
+    <li>
+        <input type="radio" id="fullfestival"
+            name="ticketType" value="Fullfestival"
+            data-price="4290">
+        <label for="fullfestival">Fullfestival</label>
+        <span>Cena: 4 290 Kč</span>
+    </li>
+
+    <li>
+        <input type="radio" id="vipstorm"
+            name="ticketType" value="Vipstorm"
+            data-price="7490">
+        <label for="vipstorm">Vipstorm</label>
+        <span>Cena: 7 490 Kč</span>
+    </li>
+</ul>
+
+            <div>
+                <div>
+                    <p>Počet vstupenek</p>
+                    <p>Max. 8 na objednávku</p>
+                </div>
+
+                <div>
+                    <button type="button" id="minus">−</button>
+
+                    <input type="number" id="ticketCount"
+                        value="1" min="1" max="8" readonly>
+
+                    <button type="button" id="plus">+</button>
+                </div>
+            </div>
+
+            <div>
+                <p>Kontaktní údaje</p>
+                <p>Jméno a příjmení</p>
+
+                <input type="text" id="name"
+                    placeholder="Jméno" required>
+
+                <input type="text" id="surname"
+                    placeholder="Příjmení" required>
+
+                <input type="email" id="email"
+                    placeholder="E-mail" required>
+
+                <div>
+                    <img src="" alt="">
+                    <p>Bezpečná platba · E-ticket ihned do e-mailu</p>
+                </div>
+            </div>
+
+            <div>
+                <p>Celkem k úhradě</p>
+                <p id="totalPrice">1 500 Kč</p>
+
+                <button type="submit">Pokračovat k platbě</button>
+            </div>
+
+        </form>
+    </section>
+</main>
+</body>
+</html>

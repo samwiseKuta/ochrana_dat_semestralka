@@ -1,0 +1,448 @@
+@import url("lib/lib.css");
+
+/* ==========================================================================
+   ZÁKLADNÍ STYLY A RESET PRO MAIN
+   ========================================================================== */
+main {
+    background-color: #050505; 
+    color: #fff;
+    font-family: 'Arial', sans-serif;
+    padding: 2rem 1.5rem 0 1.5rem;
+}
+
+/* ==========================================================================
+   HLAVIČKA SEKCE (Hero texty)
+   ========================================================================== */
+main section:first-of-type p:first-of-type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+main section:first-of-type h1 {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 4rem;
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+main section:first-of-type p:last-of-type {
+    color: black;
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   FORMULÁŘ A SEZNAM VSTUPENEK
+   ========================================================================== */
+#ticketForm ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+#ticketForm li {
+    border: 1px solid #222;
+    background-color: #0a0a0a;
+    border-radius: 4px;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.2rem;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+
+#ticketForm li:has(input:checked) {
+    border-color: #ff004f; 
+}
+
+
+#ticketForm li:has(input[value="Fullfestival"])::before {
+    content: "NEJOBLÍBENĚJŠÍ";
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background-color: #ff004f;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+}
+
+
+#ticketForm input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #555;
+    border-radius: 50%;
+    outline: none;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+#ticketForm input[type="radio"]:checked {
+    border-color: #ff004f;
+}
+
+#ticketForm input[type="radio"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px; 
+    height: 10px;
+    background: #ff004f;
+    border-radius: 50%;
+}
+
+#ticketForm label {
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Arial Black', Impact, sans-serif;
+}
+
+#ticketForm li span {
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-align: right;
+}
+
+/* ==========================================================================
+   POČÍTADLO VSTUPENEK (+ / -)
+   ========================================================================== */
+#ticketForm > div:nth-of-type(1) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #222;
+    background-color: #0a0a0a;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-bottom: 2.5rem;
+}
+
+#ticketForm > div:nth-of-type(1) p:first-child {
+    font-weight: bold;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+#ticketForm > div:nth-of-type(1) p:last-child {
+    font-size: 0.8rem;
+    color: white;
+}
+
+
+#ticketForm > div:nth-of-type(1) > div:last-child {
+    display: flex;
+    border: 1px solid #222;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#ticketForm #minus, 
+#ticketForm #plus {
+    background: #111;
+    border: none;
+    color: #fff;
+    width: 45px; 
+    height: 45px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#ticketForm #minus:hover, 
+#ticketForm #plus:hover {
+    background: #222;
+}
+
+#ticketForm #ticketCount {
+    background: #000;
+    border: none;
+    color: #fff;
+    width: 50px; 
+    height: 45px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-left: 1px solid #222;
+    border-right: 1px solid #222;
+    -moz-appearance: textfield;
+}
+
+
+#ticketForm #ticketCount::-webkit-inner-spin-button,
+#ticketForm #ticketCount::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ==========================================================================
+   KONTAKTNÍ ÚDAJE A BEZPEČNÁ PLATBA
+   ========================================================================== */
+#ticketForm > div:nth-of-type(2) > p:first-child {
+    font-size: 1.8rem;
+    font-family: 'Arial Black', Impact, sans-serif;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+}
+
+#ticketForm > div:nth-of-type(2) > p:nth-child(2) {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+#ticketForm input[type="text"],
+#ticketForm input[type="email"] {
+    width: 100%;
+    background: #111;
+    border: 1px solid #222;
+    color: #fff;
+    padding: 1.2rem 0rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+#ticketForm input:focus {
+    outline: none;
+    border-color: #444;
+}
+
+
+#ticketForm > div:nth-of-type(2) > div {
+    display: flex;
+    align-items: center;
+    margin-top: 1rem;
+    margin-bottom: 3rem;
+}
+
+#ticketForm > div:nth-of-type(2) > div img {
+    display: none;
+}
+
+#ticketForm > div:nth-of-type(2) > div p {
+    font-size: 0.85rem;
+    color: black;
+}
+
+
+#ticketForm > div:nth-of-type(2) > div p::before {
+    content: '✓';
+    color: #ff004f;
+    font-weight: bold;
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   SPODNÍ LIŠTA (SHRNUTÍ A TLAČÍTKO)
+   ========================================================================== */
+#ticketForm > div:last-of-type {
+    background: #f4f4f4;
+    color: #000;
+    padding: 1.5rem 1.5rem 2rem 1.5rem;
+    margin: 0 -1.5rem; 
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+#ticketForm > div:last-of-type p:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #555;
+    font-weight: bold;
+    margin: 0;
+}
+
+#ticketForm > div:last-of-type p#totalPrice {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 1.8rem;
+    font-family: 'Arial Black', Impact, sans-serif;
+    color: #000;
+    margin: 0;
+}
+
+#ticketForm > div:last-of-type button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    background: #ff004f;
+    color: #fff;
+    border: none;
+    padding: 1.2rem 1.5rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.2s;
+}
+
+#ticketForm > div:last-of-type button:hover {
+    background: #d10041;
+}
+
+
+#ticketForm > div:last-of-type button::after {
+    content: '→';
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+
+/* =========================================
+   DESKTOP VERZE
+   ========================================= */
+
+@media (min-width: 768px) {
+
+    main {
+        min-height: 100vh;
+        padding: 80px 30px 100px;
+        background-color: #050505;
+    }
+
+
+    main section:first-of-type {
+        max-width: 1100px;
+        margin: 0 auto 45px;
+    }
+
+    main section:first-of-type h1 {
+        font-size: 5rem;
+    }
+
+
+    main section:nth-of-type(2) {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 40px 50px;
+        background-color: #090909;
+        border: 1px solid #222;
+        border-radius: 8px;
+    }
+
+
+    #ticketForm ul {
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    #ticketForm li {
+        padding: 25px 30px;
+    }
+
+    #ticketForm label {
+        font-size: 1.4rem;
+    }
+
+
+    #ticketForm > div:nth-of-type(1) {
+        margin-bottom: 40px;
+        padding: 25px 30px;
+    }
+
+
+    #ticketForm > div:nth-of-type(2) {
+        margin-bottom: 20px;
+    }
+
+    #ticketForm > div:nth-of-type(2) > p:first-child {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+
+    #ticketForm input[type="text"],
+    #ticketForm input[type="email"] {
+        box-sizing: border-box;
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+
+    #ticketForm > div:last-of-type {
+        margin: 35px -50px -40px;
+        padding: 30px 50px;
+        border-radius: 0 0 8px 8px;
+    }
+
+    #ticketForm > div:last-of-type button {
+        padding: 18px 25px;
+    }
+}
+
+/* =========================================
+   ŠIRŠÍ DESKTOP
+   ========================================= */
+
+@media (min-width: 765px) {
+
+    main {
+        padding-top: 100px;
+    }
+
+    main section:first-of-type {
+        margin-bottom: 55px;
+    }
+
+    main section:nth-of-type(2) {
+        max-width: 900px;
+        padding: 45px 60px;
+    }
+
+    #ticketForm > div:last-of-type {
+        margin-left: -60px;
+        margin-right: -60px;
+        margin-bottom: -45px;
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+
+#ticketForm > div:nth-of-type(2) > p:nth-child(2) {
+    color: white;
+}
+
+#ticketForm > div:nth-of-type(2) > div p {
+    color: white;
+}
+}
