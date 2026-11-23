@@ -1,263 +1,486 @@
 @import url("lib/lib.css");
-/* ==================================
-   ZÁKLADNÍ NASTAVENÍ
-================================== */
 
-* {
-    box-sizing: border-box;
+/* ==========================================================================
+   HLAVIČKA STRÁNKY
+   ========================================================================== */
+.schedule-header {
+    padding: 2.5rem 1.25rem 1.75rem;
+    text-align: left;
 }
 
-/* ==================================
-   HLAVNÍ OBSAH
-================================== */
-
-main {
-    min-height: 100%;
-    background-color: #000;
-    color: #fff;
-}
-
-
-
-main section {
-    max-width: 900px;
-    width: 100%;
-    margin: 0 auto;
-    background-color: #000;
-}
-
-/* ==================================
-   NADPIS A POČÍTADLO
-================================== */
-
-main section:first-child {
-    text-align: center;
-    margin: 0 auto;
-}
-
-main section:first-child > p:first-child {
-    color: #e63939;
-    font-size: 16px;
-    margin: 0 0 10px 0;
-}
-
-main section:first-child h1 {
-    font-size: 38px;
+.schedule-header .eyebrow {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 900;
     letter-spacing: 2px;
-    margin: 0 0 15px 0;
+    text-transform: uppercase;
+    margin: 0 0 0.45rem 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
-#scheduleCount {
-    color: #aaa;
-    font-size: 14px;
+.schedule-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.75rem 0;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+}
+
+.schedule-header .subtitle {
+    color: #dddddd;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    max-width: 640px;
+    margin: 0 0 1.4rem 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+.schedule-stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-card);
+    border: 1px solid #2a2a2a;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 0.55rem 0.9rem;
+}
+
+.stat-pill i {
+    color: var(--accent);
+}
+
+.stat-pill-warning {
+    background-color: rgba(255, 149, 0, 0.14);
+    border-color: var(--warning);
+    color: var(--warning-light);
+}
+
+.stat-pill-warning i {
+    color: var(--warning);
+}
+
+.add-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: transparent;
+    border: 1px solid var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 0.55rem 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.add-more-link:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   HLAVNÍ KONTEJNER HARMONOGRAMU & VAROVNÝ BANNER
+   ========================================================================== */
+.schedule-content {
+    padding: 0 1.25rem 4.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.collision-banner {
+    background-color: #19110a;
+    border: 1px solid var(--warning);
+    border-left: 5px solid var(--warning);
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+}
+
+.collision-banner-icon {
+    color: var(--warning);
+    font-size: 1.35rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+.collision-banner-body h2 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    letter-spacing: 0.6px;
+    color: var(--warning-light);
+    text-transform: uppercase;
+    margin: 0 0 0.3rem 0;
+}
+
+.collision-banner-body p {
     margin: 0;
+    color: #e6d5c1;
+    font-size: 0.88rem;
+    line-height: 1.45;
 }
 
-/* ==================================
-   SEZNAM HARMONOGRAMU
-================================== */
-
-main section:nth-child(2) {
-    margin: 0 auto;
+/* ==========================================================================
+   FILTR DNŮ & SEZNAM VYSTOUPENÍ
+   ========================================================================== */
+.day-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
 }
 
-#scheduleList {
+.day-filter-btn {
+    background-color: var(--bg-card);
+    border: 1px solid #2a2a2a;
+    color: #bbbbbb;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.day-filter-btn:hover {
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.day-filter-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.schedule-list {
     list-style: none;
-    max-width: 900px;
-    width: 100%;
     margin: 0;
     padding: 0;
-    border-top: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
 }
 
-/* ==================================
-   JEDNOTLIVÁ POLOŽKA
-================================== */
-
-#scheduleList li {
-    list-style: none;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    transition: background-color 0.2s ease;
+.day-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.15rem;
 }
 
-#scheduleList li:hover {
-    background-color: #1b1b1b;
+.day-divider:first-child {
+    margin-top: 0;
+}
+
+.day-divider-badge {
+    background-color: var(--accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+}
+
+.day-divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: #2c2c2c;
 }
 
 .schedule-item {
     display: flex;
     align-items: center;
-    width: 100%;
-    min-height: 125px;
-    padding: 20px 15px;
-    border-bottom: 1px solid #333;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent);
+    padding: 1.15rem 1.25rem;
+    gap: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
-/* ==================================
-   ČAS
-================================== */
+.schedule-item:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--accent);
+}
 
-#scheduleList .time {
-    width: 85px;
+.schedule-item.has-collision {
+    background-color: #18130e;
+    border-color: var(--warning);
+    border-left: 4px solid var(--warning);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+}
+
+.schedule-item.has-collision:hover {
+    background-color: #1f1811;
+    border-color: var(--warning-light);
+}
+
+.schedule-time-col {
+    width: 105px;
     flex-shrink: 0;
-    color: #fff;
-    font-size: 17px;
-    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
 }
 
-/* ==================================
-   ČASOVÁ OSA
-================================== */
+.schedule-item .time {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    line-height: 1.1;
+}
 
-#scheduleList .timeline {
-    width: 25px;
-    height: 80px;
+.schedule-item.has-collision .time {
+    color: var(--warning-light);
+}
+
+.schedule-day-small {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #888888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.schedule-item .timeline {
+    width: 18px;
+    align-self: stretch;
+    min-height: 54px;
     position: relative;
     flex-shrink: 0;
 }
 
-
-
-#scheduleList .timeline::before {
+.schedule-item .timeline::before {
     content: "";
     position: absolute;
     left: 50%;
     top: 0;
     height: 100%;
     width: 2px;
-    background-color: #555;
+    background-color: #2e2e2e;
     transform: translateX(-50%);
 }
 
-
-
-#scheduleList .timeline::after {
+.schedule-item .timeline::after {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
     width: 11px;
     height: 11px;
-    background-color: #e63939;
+    background-color: var(--accent);
     border-radius: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 0 8px rgba(230, 57, 57, 0.5);
+    box-shadow: 0 0 10px rgba(255, 0, 79, 0.7);
 }
 
-/* ==================================
-   INFORMACE O VYSTOUPENÍ
-================================== */
+.schedule-item.has-collision .timeline::after {
+    background-color: var(--warning);
+    box-shadow: 0 0 10px rgba(255, 149, 0, 0.8);
+}
 
-#scheduleList .event-info {
+.schedule-item .event-info {
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding-left: 15px;
+    min-width: 0;
+    gap: 0.3rem;
 }
 
-#scheduleList .event-meta {
-    color: #aaa;
-    font-size: 13px;
-    margin: 0 0 8px 0;
-    text-transform: uppercase;
+.event-top-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.event-venue-badge {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--accent);
     letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 0, 79, 0.4);
+    padding: 0.16rem 0.5rem;
 }
 
-#scheduleList .event-info h3 {
-    color: #fff;
-    font-size: 20px;
-    margin: 0 0 5px 0;
+.collision-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(255, 149, 0, 0.18);
+    border: 1px solid var(--warning);
+    color: var(--warning-light);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 0.16rem 0.55rem;
 }
 
-#scheduleList .genre {
-    color: #999;
-    font-size: 14px;
+.schedule-item .event-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0.1rem 0 0 0;
+    line-height: 1.1;
+}
+
+.schedule-item .genre {
+    color: #999999;
+    font-size: 0.84rem;
     margin: 0;
 }
 
-/* ==================================
-   TLAČÍTKO ODSTRANĚNÍ
-================================== */
+.collision-detail-note {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--warning-light);
+}
 
-#scheduleList .remove-btn {
-    background: transparent;
-    border: 1px solid #e63939;
-    color: #e63939;
-    width: 35px;
-    height: 35px;
-    border-radius: 4px;
-    font-size: 22px;
+.remove-btn {
+    background-color: #0b0b0b;
+    border: 1px solid #333333;
+    color: #cccccc;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
     cursor: pointer;
-    transition: 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-#scheduleList .remove-btn:hover {
-    background-color: #e63939;
-    color: #fff;
+.remove-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
 }
 
-/* ==================================
-   PRÁZDNÝ HARMONOGRAM
-================================== */
-
-#scheduleList:empty::after {
-    content: "Zatím nemáš uložená žádná vystoupení.";
-    display: block;
+.empty-schedule-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    border-top: 3px solid var(--accent);
+    padding: 2.5rem 1.5rem;
     text-align: center;
-    color: #888;
-    padding: 50px 20px;
-    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
 }
 
-/* ==================================
-   RESPONZIVITA
-================================== */
+.empty-schedule-card i {
+    font-size: 2.2rem;
+    color: var(--accent);
+}
 
-@media (max-width: 768px) {
+.empty-schedule-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    margin: 0;
+}
 
-    main {
-        padding: 0px 0px;
-        max-width: 900px;
+.empty-schedule-card p {
+    color: #aaaaaa;
+    font-size: 0.92rem;
+    max-width: 440px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.empty-cta-btn {
+    margin-top: 0.4rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.85rem 1.6rem;
+    transition: background-color 0.2s ease;
+}
+
+.empty-cta-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+@media (min-width: 768px) {
+    .schedule-header,
+    .schedule-content {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 
-    main section:first-child h1 {
-        font-size: 27px;
+    .schedule-header {
+        padding-top: 3rem;
+        padding-bottom: 2rem;
     }
 
-    #scheduleList .schedule-item {
-        padding: 15px 8px;
-        min-height: 110px;
+    .schedule-item {
+        padding: 1.35rem 1.6rem;
     }
 
-    #scheduleList .time {
-        width: 60px;
-        font-size: 14px;
+    .schedule-time-col {
+        width: 135px;
     }
 
-    #scheduleList .timeline {
-        width: 20px;
-        height: 70px;
+    .schedule-item .time {
+        font-size: 1.4rem;
     }
 
-    #scheduleList .event-info {
-        padding-left: 10px;
+    .schedule-item .event-info h3 {
+        font-size: 1.65rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .schedule-item {
+        padding: 1rem 0.95rem;
+        gap: 0.7rem;
     }
 
-    #scheduleList .event-info h3 {
-        font-size: 16px;
+    .schedule-time-col {
+        width: 82px;
     }
 
-    #scheduleList .event-meta,
-    #scheduleList .genre {
-        font-size: 12px;
+    .schedule-item .time {
+        font-size: 1.05rem;
     }
 
-    #scheduleList .remove-btn {
-        width: 30px;
-        height: 30px;
-        font-size: 19px;
+    .schedule-item .timeline {
+        display: none;
     }
 }

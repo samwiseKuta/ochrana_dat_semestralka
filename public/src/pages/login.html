@@ -1,127 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/login.css">
-    <script src="../js/lib/auth.js" defer></script>
-    <title>prihlaseni</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Účet | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
+    <script src="../js/auth.js" defer></script>
 </head>
 <body>
-      <header>
+    <header>
         <div class="logo-wrapper">
-        <a href="../../index.html">
-            <h1>ROCK<span>STORM</span></h1>
-            <p>10 years</p>
-        </a>
-    </div>
-       <button class="menu-toggle" aria-label="Otevřít menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+            <a href="../../index.html">
+                <h1>ROCK<span>STORM</span></h1>
+                <p>10 years</p>
+            </a>
+        </div>
 
-    <nav class="navMenu">
-         <a href="program.html">Program</a>
-        <a href="lineup.html">Účinkující</a>
-        <a href="stage.html">Stage</a>
-        <a href="info.html">Info</a>
-        <a href="schedule.html">Můj harmonogram</a>
-        <a href="login.html">Přihlášení</a>
-        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
-    </nav>
+        <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <a href="../../index.html">Domov</a>
+            <a href="program.html">Program</a>
+            <a href="stage.html">Stage</a>
+            <a href="lineup.html">Účinkující</a>
+            <a href="info.html">Informace</a>
+            <a href="tickets.html" class="cta-btn">Koupit lístky</a>
+
+            <div class="account-dropdown">
+                <button class="account-btn" id="accountBtn" aria-label="Účet" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <a href="schedule.html"><i class="fa-regular fa-calendar-check"></i> Můj harmonogram</a>
+                    <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Přihlášení</a>
+                </div>
+            </div>
+        </nav>
     </header>
+
     <main>
-      <section>
-            <p>RockStorm účet
+        <section class="auth-wrapper">
+            <div class="auth-header">
+                <p class="eyebrow">ROCKSTORM ÚČET · MŮJ HARMONOGRAM</p>
+                <h1 id="authMainTitle">PŘIHLÁŠENÍ</h1>
+                <p id="authMainSubtitle" class="subtitle">Přihlas se ke svému účtu a měj uložené kapely i vlastní harmonogram vždy po ruce.</p>
+            </div>
 
-</p>
-            <h1>PŘIHLÁŠENÍ
+            <div class="auth-card">
+                <!-- 1. FORMULÁŘ PŘIHLÁŠENÍ -->
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="input-group">
+                        <label for="loginEmail">E-mail *</label>
+                        <input type="email" id="loginEmail" placeholder="jan.novak@email.cz" required>
+                    </div>
 
+                    <div class="input-group">
+                        <label for="loginPassword">Heslo *</label>
+                        <div class="password-field">
+                            <input type="password" id="loginPassword" placeholder="Zadej své heslo" required>
+                            <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Zobrazit heslo">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
 
-</h1>
-            <p>Ulož si kapely a měj svůj harmonogram vždy po ruce.
+                    <button type="submit" class="auth-submit-btn">
+                        PŘIHLÁSIT SE <i class="fa-solid fa-arrow-right"></i>
+                    </button>
 
+                    <p id="loginMessage" class="auth-message" aria-live="polite"></p>
 
-</p>
+                    <div class="auth-switch-footer">
+                        <span>Nemáš ještě účet?</span>
+                        <button type="button" class="auth-switch-link" data-switch-to="register">Zaregistruj se zdarma →</button>
+                    </div>
+                </form>
+
+                <!-- 2. FORMULÁŘ REGISTRACE -->
+                <form id="registerForm" class="auth-form hidden" novalidate>
+                    <div class="input-group">
+                        <label for="registerUsername">Uživatelské jméno *</label>
+                        <input type="text" id="registerUsername" placeholder="Např. RockFan27" required minlength="3">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerEmail">E-mail *</label>
+                        <input type="email" id="registerEmail" placeholder="jan.novak@email.cz" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="registerPassword">Heslo (min. 8 znaků) *</label>
+                        <div class="password-field">
+                            <input type="password" id="registerPassword" placeholder="Vytvoř si heslo" required minlength="8">
+                            <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Zobrazit heslo">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        VYTVOŘIT ÚČET <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <p id="registerMessage" class="auth-message" aria-live="polite"></p>
+
+                    <div class="auth-switch-footer">
+                        <span>Už máš účet vytvořený?</span>
+                        <button type="button" class="auth-switch-link" data-switch-to="login">Přihlas se →</button>
+                    </div>
+                </form>
+            </div>
         </section>
-        <section>
-    <form id="loginForm">
-        <p>email</p>
-        <input
-            type="email"
-            id="email"
-            placeholder="email"
-            required
-        >
-
-        <p>heslo</p>
-        <input
-            type="password"
-            id="password"
-            placeholder="heslo"
-            required
-        >
-
-        <button type="submit">Přihlásit se</button>
-
-        <p id="loginMessage"></p>
-    </form>
-
-    <p>
-        <a href="register.html">nemáš účet? zaregistruj se</a>
-    </p>
-</section>
     </main>
+
     <footer>
-  <div class="footer-content">
-    
+        <div class="footer-content">
+            <div class="footer-col social-col">
+                <h3>Sociální sítě</h3>
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i> Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify playlist">
+                            <i class="fa-brands fa-spotify"></i> Spotify
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-    <div class="footer-brand">
-      <h2>ROCK<span>STORM</span></h2>
-      <p class="highlight">10. ročník / 2027</p>
-      <p>12. – 14. června 2027</p>
-      <p>Praha, Letiště Letňany</p>
-    </div>
+            <div class="footer-brand">
+                <h2>ROCK<span>STORM</span></h2>
+                <p class="highlight">10. ročník / 2027</p>
+                <p>12. – 14. června 2027</p>
+                <p>Praha, Letiště Letňany</p>
+            </div>
 
+            <div class="footer-col contact-col">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
+                    <li>Tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
+                    <li>Adresa: Letiště Letňany 123,<br>140 00 Praha</li>
+                </ul>
+            </div>
+        </div>
 
-    <nav class="footer-nav" aria-label="Sekundární navigace">
-      
-      <div class="footer-col">
-        <h3>Festival</h3>
-        <ul>
-          <li><a href="program.html">Program</a></li>
-          <li><a href="lineup.html">Účinkující</a></li>
-          <li><a href="stage.html">Stage</a></li>
-          <li><a href="info.html">Info</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Návštěvník</h3>
-        <ul>
-          <li><a href="" class="footer-cta">Koupit lístky</a></li>
-          <li><a href="schedule.html">Můj harmonogram</a></li>
-          <li><a href="login.html">Přihlášení</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-col contact-col">
-        <h3>Kontakt</h3>
-        <ul>
-          <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
-          <li>tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
-          <li>adresa: Letiště Letňany 123,<br>140 00 Praha</li>
-        </ul>
-      </div>
-
-    </nav>
-  </div>
-
-
-  <div class="footer-bottom">
-    <p>&copy; 2027 RockStorm Festival.</p>
-  </div>
-</footer>
+        <div class="footer-bottom">
+            <p>&copy; 2027 RockStorm Festival.</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,0 +1,326 @@
+:root {
+    --accent: #ff004f;
+    --accent-hover: #d40042;
+    --bg-page: #09090b;
+    --bg-card: #131316;
+    --bg-subcard: #1a1a1f;
+    --border: #2a2a32;
+    --font-display: Impact, 'Arial Narrow', sans-serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-page);
+    background-image: radial-gradient(circle at top center, rgba(255, 0, 79, 0.08), transparent 55%);
+    color: #ffffff;
+    font-family: var(--font-body);
+}
+
+/* ==========================================================================
+   HORNÍ LIŠTA PLATEBNÍ BRÁNY
+   ========================================================================== */
+.gateway-topbar {
+    background-color: #0e0e11;
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.gateway-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gateway-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.gateway-logo span {
+    color: var(--accent);
+}
+
+.gateway-env-badge {
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 0.25rem 0.55rem;
+    background-color: rgba(255, 149, 0, 0.14);
+    border: 1px solid #ff9500;
+    color: #ffb84d;
+    border-radius: 3px;
+}
+
+.gateway-secure {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: #4ade80;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   HLAVNÍ KARTA PLATEBNÍHO PORTÁLU
+   ========================================================================== */
+.gateway-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.25rem;
+}
+
+.gateway-card {
+    width: 100%;
+    max-width: 620px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* Banner upozorňující na simulaci */
+.simulation-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background-color: rgba(255, 149, 0, 0.1);
+    border: 1px solid rgba(255, 149, 0, 0.45);
+    border-left: 4px solid #ff9500;
+    padding: 1rem 1.15rem;
+}
+
+.simulation-banner i {
+    color: #ff9500;
+    font-size: 1.25rem;
+    margin-top: 2px;
+}
+
+.simulation-banner strong {
+    display: block;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    color: #ffb84d;
+    margin-bottom: 0.3rem;
+}
+
+.simulation-banner p {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #e4e4e7;
+}
+
+/* Hlavička příjemce a částky */
+.gateway-merchant-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.gateway-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #888894;
+    margin: 0 0 0.3rem 0;
+    text-transform: uppercase;
+}
+
+.gateway-merchant-name {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0 0 0.25rem 0;
+}
+
+.gateway-order-ref {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #a1a1aa;
+}
+
+.gateway-amount-box {
+    background-color: var(--bg-subcard);
+    border: 1px solid var(--border);
+    padding: 0.85rem 1.2rem;
+    text-align: right;
+    min-width: 170px;
+}
+
+.gateway-amount {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--accent);
+    margin: 0;
+    line-height: 1.1;
+}
+
+/* Sekce výpisu dat */
+.gateway-section h2 {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    color: #a1a1aa;
+    margin: 0 0 0.9rem 0;
+    text-transform: uppercase;
+}
+
+.order-details-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.data-table {
+    background-color: var(--bg-subcard);
+    border: 1px solid var(--border);
+    padding: 0.25rem 1.1rem;
+}
+
+.data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #24242c;
+    font-size: 0.92rem;
+}
+
+.data-row:last-child {
+    border-bottom: none;
+}
+
+.data-key {
+    color: #9ca3af;
+}
+
+.data-val {
+    color: #ffffff;
+    font-weight: bold;
+    text-align: right;
+}
+
+.items-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-subcard);
+    border: 1px solid var(--border);
+}
+
+.items-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid #24242c;
+    font-size: 0.92rem;
+}
+
+.items-list li:last-child {
+    border-bottom: none;
+}
+
+.items-list .item-sub {
+    color: #a1a1aa;
+    font-size: 0.82rem;
+    margin-left: 0.4rem;
+}
+
+.empty-order-msg {
+    background-color: var(--bg-subcard);
+    border: 1px dashed var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    color: #a1a1aa;
+    margin: 0;
+}
+
+/* Tlačítka dole */
+.gateway-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding-top: 0.5rem;
+}
+
+.gateway-back-btn {
+    width: 100%;
+    padding: 0.95rem 1.25rem;
+    background-color: var(--accent);
+    border: none;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: background-color 0.2s ease;
+}
+
+.gateway-back-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.gateway-home-link {
+    text-align: center;
+    color: #888894;
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.gateway-home-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.gateway-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.75rem;
+    color: #666670;
+    border-top: 1px solid #1c1c22;
+}
+
+@media (max-width: 520px) {
+    .gateway-card {
+        padding: 1.35rem;
+    }
+
+    .gateway-amount-box {
+        width: 100%;
+        text-align: left;
+    }
+}

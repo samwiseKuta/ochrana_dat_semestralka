@@ -1,127 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/lineup.css">
-    <title>ucinkujici</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Účinkující | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
+    <script src="../js/lineup.js" defer></script>
 </head>
 <body>
-     <header>
+    <header>
         <div class="logo-wrapper">
-        <a href="../../index.html">
-            <h1>ROCK<span>STORM</span></h1>
-            <p>10 years</p>
-        </a>
-    </div>
-       <button class="menu-toggle" aria-label="Otevřít menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+            <a href="../../index.html">
+                <h1>ROCK<span>STORM</span></h1>
+                <p>10 years</p>
+            </a>
+        </div>
 
-    <nav class="navMenu">
-         <a href="program.html">Program</a>
-        <a href="lineup.html">Účinkující</a>
-        <a href="stage.html">Stage</a>
-        <a href="info.html">Info</a>
-        <a href="schedule.html">Můj harmonogram</a>
-        <a href="login.html">Přihlášení</a>
-        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
-    </nav>
+        <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <a href="../../index.html">Domov</a>
+            <a href="program.html">Program</a>
+            <a href="stage.html">Stage</a>
+            <a href="lineup.html" class="active">Účinkující</a>
+            <a href="info.html">Informace</a>
+            <a href="tickets.html" class="cta-btn">Koupit lístky</a>
+
+            <!-- Ikona účtu s rozbalovacím menu -->
+            <div class="account-dropdown">
+                <button class="account-btn" id="accountBtn" aria-label="Účet" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <a href="schedule.html"><i class="fa-regular fa-calendar-check"></i> Můj harmonogram</a>
+                    <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Přihlášení</a>
+                </div>
+            </div>
+        </nav>
     </header>
+
     <main>
-    <section class="lineup-header">
-        <p>60 kapel / 4 stage / 3 dny</p>
-        <h1>ÚČINKUJÍCÍ</h1>
-        <p>Od legend po novou generaci tvrdé hudby.</p>
-    </section>
+        <section class="lineup-header">
+            <p>60 KAPEL · 4 STAGE · 3 DNY</p>
+            <h1>ÚČINKUJÍCÍ</h1>
+            <p>Od legend po novou generaci tvrdé hudby.</p>
+        </section>
 
-    <section class="lineup-content">
-        <div class="search-bar">
-
-            <input type="text" id="searchInput" placeholder="Hledat mezi 60 kapelami">
-        </div>
-        
-
-        <ul id="bandList" class="band-list"></ul>
-    </section>
-
-
-    <div id="bandModal" class="modal-overlay" style="display: none;">
-        <div class="modal-content">
-            <button class="close-modal" id="closeModalBtn">&times;</button>
-            <p class="modal-eyebrow">ROCKSTORM 2027</p>
-            <h2 id="modalBandName">NÁZEV KAPELY</h2>
-            <p id="modalGenreStage" class="modal-subtitle">Žánr · Stage</p>
-            
-            <div class="modal-time-box">
-                <h3 id="modalTime">00:00</h3>
-                <p id="modalDate">Den a datum</p>
+        <section class="lineup-content">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Hledat kapelu nebo žánr...">
             </div>
-            
-            <p class="modal-desc">Jedna z nejočekávanějších show jubilejního ročníku. Připrav se na masivní zvuk, světla a energii bez kompromisů.</p>
-            
-            <div class="modal-actions">
-                <a href="program.html" class="modal-link-btn">Zobrazit v programu</a>
-                <button id="modalSaveBtn" class="modal-save-btn">Přidat do harmonogramu</button>
+
+            <ul id="bandList" class="band-grid"></ul>
+        </section>
+
+        <!-- Modální okno (detail kapely) -->
+        <div id="bandModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <button class="close-modal" id="closeModalBtn" aria-label="Zavřít">&times;</button>
+                
+                <div class="modal-media-header">
+                    <img id="modalBandImg" src="" alt="" class="modal-band-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div id="modalBandBadge" class="modal-band-badge" style="display: none;">R</div>
+                    <div class="modal-media-gradient"></div>
+                </div>
+
+                <div class="modal-body">
+                    <p class="modal-eyebrow">ROCKSTORM 2027</p>
+                    <h2 id="modalBandName">NÁZEV KAPELY</h2>
+                    <p id="modalGenreStage" class="modal-subtitle">Žánr · Stage</p>
+                    
+                    <div class="modal-time-box">
+                        <h3 id="modalTime">00:00</h3>
+                        <p id="modalDate">Den a datum</p>
+                    </div>
+                    
+                    <p class="modal-desc">Jedna z nejočekávanějších show jubilejního ročníku. Připrav se na masivní zvuk, světla a energii bez kompromisů.</p>
+                    
+                    <div class="modal-actions">
+                        <a id="modalProgramLink" href="program.html" class="modal-link-btn">Zobrazit v programu</a>
+                        <button id="modalSaveBtn" class="modal-save-btn">Přidat do harmonogramu</button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</main>
+    </main>
 
-
-<script src="../js/lib/auth.js" defer></script>
-<script src="../js/lineup.js"defer></script>
     <footer>
-  <div class="footer-content">
-    
+        <div class="footer-content">
+            <div class="footer-col social-col">
+                <h3>Sociální sítě</h3>
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i> Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify playlist">
+                            <i class="fa-brands fa-spotify"></i> Spotify
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-    <div class="footer-brand">
-      <h2>ROCK<span>STORM</span></h2>
-      <p class="highlight">10. ročník / 2027</p>
-      <p>12. – 14. června 2027</p>
-      <p>Praha, Letiště Letňany</p>
-    </div>
+            <div class="footer-brand">
+                <h2>ROCK<span>STORM</span></h2>
+                <p class="highlight">10. ročník / 2027</p>
+                <p>12. – 14. června 2027</p>
+                <p>Praha, Letiště Letňany</p>
+            </div>
 
+            <div class="footer-col contact-col">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
+                    <li>Tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
+                    <li>Adresa: Letiště Letňany 123,<br>140 00 Praha</li>
+                </ul>
+            </div>
+        </div>
 
-    <nav class="footer-nav" aria-label="Sekundární navigace">
-      
-      <div class="footer-col">
-        <h3>Festival</h3>
-        <ul>
-          <li><a href="program.html">Program</a></li>
-          <li><a href="ineup.html">Účinkující</a></li>
-          <li><a href="stage.html">Stage</a></li>
-          <li><a href="info.html">Info</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Návštěvník</h3>
-        <ul>
-          <li><a href="" class="footer-cta">Koupit lístky</a></li>
-          <li><a href="schedule.html">Můj harmonogram</a></li>
-          <li><a href="login.html">Přihlášení</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-col contact-col">
-        <h3>Kontakt</h3>
-        <ul>
-          <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
-          <li>tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
-          <li>adresa: Letiště Letňany 123,<br>140 00 Praha</li>
-        </ul>
-      </div>
-
-    </nav>
-  </div>
-
-
-  <div class="footer-bottom">
-    <p>&copy; 2027 RockStorm Festival.</p>
-  </div>
-</footer>
+        <div class="footer-bottom">
+            <p>&copy; 2027 RockStorm Festival.</p>
+        </div>
+    </footer>
 </body>
 </html>

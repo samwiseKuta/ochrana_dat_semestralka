@@ -1,23 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-<script src="../js/portal.js"></script>
+    <link rel="stylesheet" href="../styles/portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Platební brána (Simulace) | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
+    <script src="../js/portal.js" defer></script>
 </head>
 <body>
-<main>
-    <h1>Souhrn objednávky</h1>
+    <!-- Horní lišta platební brány -->
+    <header class="gateway-topbar">
+        <div class="gateway-brand">
+            <span class="gateway-logo">ROCK<span>PAY</span> GATEWAY</span>
+            <span class="gateway-env-badge">SANDBOX · SIMULACE</span>
+        </div>
+        <div class="gateway-secure">
+            <i class="fa-solid fa-lock"></i>
+            <span>TLS 1.3 Šifrované spojení</span>
+        </div>
+    </header>
 
-    <div id="orderDetails"></div>
+    <main class="gateway-main">
+        <div class="gateway-card">
+            <!-- Upozornění na simulaci -->
+            <div class="simulation-banner" role="alert">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong>SIMULACE EXTERNÍHO PLATEBNÍHO PORTÁLU</strong>
+                    <p>Tato stránka slouží pouze k demonstračním účelům školního projektu. Neprobíhá zde žádná skutečná finanční transakce – níže jsou vypsána pouze data předaná z formuláře objednávky.</p>
+                </div>
+            </div>
 
-    <button onclick="window.location.href='tickets.html'">
-        Zpět na výběr vstupenek
-    </button>
-</main>
+            <!-- Hlavička obchodníka a částky -->
+            <div class="gateway-merchant-row">
+                <div>
+                    <p class="gateway-label">PŘÍJEMCE PLATBY</p>
+                    <h1 class="gateway-merchant-name">RockStorm Festival 2027</h1>
+                    <p class="gateway-order-ref" id="orderRef">Variabilní symbol: —</p>
+                </div>
+                <div class="gateway-amount-box">
+                    <span class="gateway-label">ČÁSTKA K ÚHRADĚ</span>
+                    <p class="gateway-amount" id="gatewayTotalPrice">0 Kč</p>
+                </div>
+            </div>
 
-<script src="../js/portal.js"></script>
+            <!-- Výpis předaných dat z objednávky -->
+            <section class="gateway-section" aria-labelledby="orderSummaryHeading">
+                <h2 id="orderSummaryHeading">PŘEDANÁ DATA OBJEDNÁVKY</h2>
+                <div id="orderDetails" class="order-details-body"></div>
+            </section>
+
+            <!-- Ovládací prvky -->
+            <div class="gateway-actions">
+                <button type="button" class="gateway-back-btn" onclick="window.location.href='tickets.html'">
+                    <i class="fa-solid fa-arrow-left"></i> Zpět na výběr vstupenek
+                </button>
+                <a href="../../index.html" class="gateway-home-link">
+                    Zrušit a vrátit se na hlavní stránku
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="gateway-footer">
+        <p>RockPay Sandbox Environment &copy; 2027 · Simulace externí platební brány</p>
+    </footer>
 </body>
 </html>

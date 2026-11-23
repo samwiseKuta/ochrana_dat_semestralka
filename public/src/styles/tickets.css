@@ -1,450 +1,494 @@
 @import url("lib/lib.css");
 
 /* ==========================================================================
-   ZÁKLADNÍ STYLY A RESET PRO MAIN
+   HLAVIČKA STRÁNKY
    ========================================================================== */
-main {
-    background-color: #050505; 
-    color: #fff;
-    font-family: 'Arial', sans-serif;
-    padding: 2rem 1.5rem 0 1.5rem;
+.tickets-header {
+    padding: 2.5rem 1.25rem 2rem;
+    text-align: left;
 }
 
-/* ==========================================================================
-   HLAVIČKA SEKCE (Hero texty)
-   ========================================================================== */
-main section:first-of-type p:first-of-type {
+.tickets-header .eyebrow {
     font-size: 0.75rem;
-    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 900;
     letter-spacing: 2px;
-    color: white;
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-}
-
-main section:first-of-type h1 {
-    font-family: 'Arial Black', Impact, sans-serif;
-    font-size: clamp(2.5rem, 8vw, 4rem);
     text-transform: uppercase;
-    line-height: 0.9;
-    margin-bottom: 0.5rem;
-    letter-spacing: -1px;
+    margin: 0 0 0.45rem 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
-main section:first-of-type p:last-of-type {
-    color: white;
-    font-size: 1rem;
-    margin-bottom: 2.5rem;
+.tickets-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.6rem);
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.75rem 0;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+}
+
+.tickets-header .subtitle {
+    color: #dddddd;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    max-width: 620px;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
 
 /* ==========================================================================
-   FORMULÁŘ A SEZNAM VSTUPENEK
+   HLAVNÍ KONTEJNER FORMULÁŘE A JEDNOTNÉ HLAVIČKY KROKŮ (01, 02)
    ========================================================================== */
-#ticketForm ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem 0;
+.tickets-content {
+    padding: 0 1.25rem 4rem;
+}
+
+.ticket-form {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 2.25rem;
 }
 
-#ticketForm li {
-    border: 1px solid #222;
-    background-color: #0a0a0a;
-    border-radius: 4px;
-    padding: 1.2rem 1rem;
+.form-section-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    position: relative;
-    cursor: pointer;
-    transition: border-color 0.2s ease;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
 }
 
-#ticketForm li:has(input:checked) {
-    border-color: #ff004f; 
-}
-
-#ticketForm li:has(input[value="Fullfestival"])::before {
-    content: "NEJOBLÍBENĚJŠÍ";
-    position: absolute;
-    top: -12px;
-    right: 15px;
-    background-color: #ff004f;
-    color: #fff;
-    font-size: 0.65rem;
-    font-weight: bold;
-    padding: 4px 8px;
-    border-radius: 2px;
+.step-num {
+    background-color: var(--accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
     letter-spacing: 1px;
+    padding: 0.28rem 0.6rem;
+    line-height: 1;
 }
 
-#ticketForm input[type="radio"] {
-    appearance: none;
-    -webkit-appearance: none;
-    width: 22px;
-    height: 22px;
-    min-width: 22px;
-    border: 2px solid #555;
-    border-radius: 50%;
-    outline: none;
-    position: relative;
-    margin: 0;
-    cursor: pointer;
-}
-
-#ticketForm input[type="radio"]:checked {
-    border-color: #ff004f;
-}
-
-#ticketForm input[type="radio"]:checked::after {
-    content: '';
-    position: absolute;
-    top: 50%; 
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 10px; 
-    height: 10px;
-    background: #ff004f;
-    border-radius: 50%;
-}
-
-#ticketForm label {
-    font-size: clamp(1rem, 4vw, 1.3rem);
-    font-weight: 900;
+.form-section-head h2 {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    color: #ffffff;
     text-transform: uppercase;
-    cursor: pointer;
-    font-family: 'Arial Black', Impact, sans-serif;
-    flex-grow: 1;
-    word-break: break-word;
+    letter-spacing: 0.5px;
+    margin: 0;
+    line-height: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
-#ticketForm li span {
-    font-size: clamp(0.9rem, 3.5vw, 1.1rem);
-    font-weight: 900;
-    text-align: right;
-    white-space: nowrap;
+.form-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    padding: 1.5rem 1.35rem;
 }
 
 /* ==========================================================================
-   POČÍTADLO VSTUPENEK (+ / -)
+   01. KARTY VSTUPENEK S VLASTNÍM POČÍTADLEM
    ========================================================================== */
-#ticketForm > div:nth-of-type(1) {
+.ticket-tiers {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+}
+
+.ticket-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    position: relative;
+    transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ticket-card.featured {
+    border-top: 4px solid var(--accent);
+    background-color: #151515;
+    z-index: 2;
+}
+
+.ticket-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    background-color: #161616;
+}
+
+.ticket-card.selected {
+    border-color: var(--accent);
+    background-color: var(--bg-card-hover);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), inset 0 0 0 1px var(--accent);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    right: 1.25rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 0.28rem 0.65rem;
+}
+
+.tier-body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.75rem 1.5rem;
+    box-sizing: border-box;
+}
+
+.ticket-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #222;
-    background-color: #0a0a0a;
-    padding: 1.2rem 1rem;
-    border-radius: 4px;
-    margin-bottom: 2.5rem;
-    gap: 0.5rem;
+    min-height: 26px;
+    margin-bottom: 0.85rem;
 }
 
-#ticketForm > div:nth-of-type(1) p:first-child {
-    font-weight: bold;
-    font-size: 0.95rem;
-    color: #fff;
-    margin-bottom: 0.3rem;
+.ticket-badge-outline {
+    font-size: 0.7rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 0, 79, 0.45);
+    padding: 0.22rem 0.55rem;
 }
 
-#ticketForm > div:nth-of-type(1) p:last-child {
-    font-size: 0.75rem;
-    color: white;
+.ticket-active-pill {
+    display: none;
+    background-color: rgba(255, 0, 79, 0.16);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.5rem;
+    text-transform: uppercase;
 }
 
-#ticketForm > div:nth-of-type(1) > div:last-child {
+.ticket-card.selected .ticket-active-pill {
+    display: inline-block;
+}
+
+.tier-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 0.4rem 0;
+    line-height: 1.05;
+}
+
+.ticket-desc {
+    color: #999999;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin: 0 0 1.25rem 0;
+}
+
+.ticket-price-row {
     display: flex;
-    border: 1px solid #222;
-    border-radius: 4px;
-    overflow: hidden;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid #242424;
+}
+
+.ticket-price {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: #ffffff;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+
+.ticket-card.selected .ticket-price {
+    color: var(--accent);
+}
+
+.ticket-price-note {
+    font-size: 0.82rem;
+    color: #777777;
+}
+
+.ticket-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    flex: 1;
+}
+
+.ticket-features li {
+    font-size: 0.86rem;
+    color: #cccccc;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+}
+
+.ticket-features li i {
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
     flex-shrink: 0;
 }
 
-#ticketForm #minus, 
-#ticketForm #plus {
-    background: #111;
-    border: none;
-    color: #fff;
-    width: 40px; 
+.card-qty-bar {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #242424;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.card-qty-label {
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    color: #999999;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.ticket-card.selected .card-qty-label {
+    color: #ffffff;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid #2e2e2e;
+    background-color: #0b0b0b;
+    flex-shrink: 0;
+}
+
+.quantity-controls button {
+    width: 40px;
     height: 40px;
-    font-size: 1.2rem;
+    background-color: #181818;
+    border: none;
+    color: #ffffff;
+    font-size: 1.25rem;
     font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#ticketForm #minus:hover, 
-#ticketForm #plus:hover {
-    background: #222;
+.quantity-controls button:hover {
+    background-color: var(--accent);
+    color: #ffffff;
 }
 
-#ticketForm #ticketCount {
-    background: #000;
-    border: none;
-    color: #fff;
-    width: 40px; 
+.quantity-controls input {
+    width: 46px;
     height: 40px;
+    background-color: #0b0b0b;
+    border: none;
+    border-left: 1px solid #2e2e2e;
+    border-right: 1px solid #2e2e2e;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
     text-align: center;
-    font-size: 1rem;
-    font-weight: bold;
-    border-left: 1px solid #222;
-    border-right: 1px solid #222;
     -moz-appearance: textfield;
 }
 
-#ticketForm #ticketCount::-webkit-inner-spin-button,
-#ticketForm #ticketCount::-webkit-outer-spin-button {
+.quantity-controls input::-webkit-inner-spin-button,
+.quantity-controls input::-webkit-outer-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
 
 /* ==========================================================================
-   KONTAKTNÍ ÚDAJE A BEZPEČNÁ PLATBA
+   02. KONTAKTNÍ ÚDAJE & SOUHRNNÁ LIŠTA
    ========================================================================== */
-#ticketForm > div:nth-of-type(2) > p:first-child {
-    font-size: 1.6rem;
-    font-family: 'Arial Black', Impact, sans-serif;
-    text-transform: uppercase;
-    margin-bottom: 0.2rem;
+.contact-sub {
+    color: #aaaaaa;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin: -0.35rem 0 1.35rem 0;
 }
 
-#ticketForm > div:nth-of-type(2) > p:nth-child(2) {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: white;
-    font-weight: bold;
-    margin-bottom: 1.5rem;
+.contact-inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
 }
 
-#ticketForm input[type="text"],
-#ticketForm input[type="email"] {
-    width: 100%;
-    box-sizing: border-box;
-    background: #111;
-    border: 1px solid #222;
-    color: #fff;
-    padding: 1rem;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 4px;
-    margin-bottom: 0.5rem;
-}
-
-#ticketForm input:focus {
-    outline: none;
-    border-color: #444;
-}
-
-#ticketForm > div:nth-of-type(2) > div {
-    display: flex;
-    align-items: center;
-    margin-top: 1rem;
-    margin-bottom: 3rem;
-}
-
-#ticketForm > div:nth-of-type(2) > div img {
-    display: none;
-}
-
-#ticketForm > div:nth-of-type(2) > div p {
-    font-size: 0.85rem;
-    color: white;
-}
-
-#ticketForm > div:nth-of-type(2) > div p::before {
-    content: '✓';
-    color: #ff004f;
-    font-weight: bold;
-    margin-right: 8px;
-    font-size: 1.1rem;
-}
-
-/* ==========================================================================
-   SPODNÍ LIŠTA (SHRNUTÍ A TLAČÍTKO)
-   ========================================================================== */
-#ticketForm > div:last-of-type {
-    background: #f4f4f4;
-    color: #000;
-    padding: 1.2rem 1.2rem 1.5rem 1.2rem;
-    margin: 0 -1.5rem; 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    border-top-left-radius: 20px;
-    border-top-right-radius: 20px;
-}
-
-#ticketForm > div:last-of-type > div:first-child {
+.input-group {
     display: flex;
     flex-direction: column;
+    gap: 0.4rem;
 }
 
-#ticketForm > div:last-of-type p:first-child {
-    font-size: 0.7rem;
+.input-group label {
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #bbbbbb;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #555;
-    font-weight: bold;
-    margin: 0;
 }
 
-#ticketForm > div:last-of-type p#totalPrice {
-    font-size: clamp(1.3rem, 5vw, 1.8rem);
-    font-family: 'Arial Black', Impact, sans-serif;
-    color: #000;
-    margin: 0;
-    white-space: nowrap;
+.input-group input {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #0b0b0b;
+    border: 1px solid #2c2c2c;
+    color: #ffffff;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
 }
 
-#ticketForm > div:last-of-type button {
-    background: #ff004f;
-    color: #fff;
-    border: none;
-    padding: 0.9rem 1.1rem;
-    font-weight: bold;
-    font-size: clamp(0.75rem, 2.8vw, 0.95rem);
-    text-transform: uppercase;
-    border-radius: 4px;
-    cursor: pointer;
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.security-note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #222222;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
-    transition: background 0.2s;
-    white-space: nowrap;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: #aaaaaa;
+}
+
+.security-note i {
+    color: var(--accent);
+    font-size: 1rem;
     flex-shrink: 0;
 }
 
-#ticketForm > div:last-of-type button:hover {
-    background: #d10041;
+.checkout-bar {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
+    border-left: 4px solid var(--accent);
+    padding: 1.5rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
 }
 
-#ticketForm > div:last-of-type button::after {
-    content: '→';
-    font-size: 1.1rem;
-    font-weight: normal;
+.checkout-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #999999;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
 }
 
-/* Uspospořádání pod sebe pro extrémně malé displeje (pod 360px) */
-@media (max-width: 360px) {
-    #ticketForm > div:last-of-type {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-    }
-    
-    #ticketForm > div:last-of-type button {
-        width: 100%;
-    }
+#totalPrice {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    color: #ffffff;
+    margin: 0;
+    line-height: 1;
 }
 
-/* =========================================
-   DESKTOP VERZE
-   ========================================= */
+.checkout-summary-text {
+    margin: 0.5rem 0 0 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.3px;
+}
+
+.checkout-submit-btn {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: #ffffff;
+    padding: 1rem 1.6rem;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.checkout-submit-btn:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
 @media (min-width: 768px) {
-    main {
-        min-height: 100vh;
-        padding: 80px 30px 100px;
-        background-color: #050505;
-    }
-
-    main section:first-of-type {
-        max-width: 1100px;
-        margin: 0 auto 45px;
-    }
-
-    main section:first-of-type h1 {
-        font-size: 5rem;
-    }
-
-    main section:nth-of-type(2) {
-        max-width: 850px;
+    .tickets-header,
+    .tickets-content {
+        max-width: 1140px;
         margin: 0 auto;
-        padding: 40px 50px;
-        background-color: #090909;
-        border: 1px solid #222;
-        border-radius: 8px;
+        padding-left: 2rem;
+        padding-right: 2rem;
     }
 
-    #ticketForm ul {
-        gap: 15px;
-        margin-bottom: 35px;
+    .tickets-header {
+        padding-top: 3rem;
+        padding-bottom: 2.5rem;
     }
 
-    #ticketForm li {
-        padding: 25px 30px;
+    .ticket-tiers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+        align-items: center;
     }
 
-    #ticketForm label {
-        font-size: 1.4rem;
+    .ticket-card.featured {
+        transform: scale(1.04);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
     }
 
-    #ticketForm > div:nth-of-type(1) {
-        margin-bottom: 40px;
-        padding: 25px 30px;
+    .ticket-card.featured .tier-body {
+        padding: 2.15rem 1.65rem;
     }
 
-    #ticketForm > div:nth-of-type(2) {
-        margin-bottom: 20px;
+    .ticket-card.featured:hover {
+        transform: scale(1.06);
     }
 
-    #ticketForm > div:nth-of-type(2) > p:first-child {
-        font-size: 1.6rem;
-        margin-bottom: 20px;
+    .form-box {
+        padding: 1.85rem 2rem;
     }
 
-    #ticketForm input[type="text"],
-    #ticketForm input[type="email"] {
-        padding: 16px;
-        margin-bottom: 12px;
+    .contact-inputs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    #ticketForm > div:last-of-type {
-        margin: 35px -50px -40px;
-        padding: 30px 50px;
-        border-radius: 0 0 8px 8px;
+    .input-full {
+        grid-column: 1 / -1;
     }
 
-    #ticketForm > div:last-of-type button {
-        padding: 18px 25px;
-    }
-}
-
-/* =========================================
-   ŠIRŠÍ DESKTOP
-   ========================================= */
-@media (min-width: 765px) {
-    main {
-        padding-top: 100px;
+    .checkout-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.75rem 2rem;
     }
 
-    main section:first-of-type {
-        margin-bottom: 55px;
-    }
-
-    main section:nth-of-type(2) {
-        max-width: 900px;
-        padding: 45px 60px;
-    }
-
-    #ticketForm > div:last-of-type {
-        margin-left: -60px;
-        margin-right: -60px;
-        margin-bottom: -45px;
-        padding-left: 60px;
-        padding-right: 60px;
-    }
-
-    #ticketForm > div:nth-of-type(2) > p:nth-child(2) {
-        color: white;
-    }
-
-    #ticketForm > div:nth-of-type(2) > div p {
-        color: white;
+    .checkout-submit-btn {
+        padding: 1.05rem 2.2rem;
     }
 }

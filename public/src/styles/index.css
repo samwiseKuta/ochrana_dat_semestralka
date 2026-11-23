@@ -1,0 +1,764 @@
+@import url("lib/lib.css");
+
+/* =========================================
+   SPOLEČNÉ NADPISY SEKCÍ
+   ========================================= */
+.section-header {
+    margin-bottom: 35px;
+}
+
+.section-header.center {
+    text-align: center;
+}
+
+.section-header > p {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0;
+}
+
+/* =========================================
+   1. HERO SECTION
+   ========================================= */
+.hero-section {
+    padding: 190px 20px 120px;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.25),
+        rgba(0,0,0,0.85)
+    );
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.hero-anniversary {
+    color: #ccc;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero-section h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 12vw, 5rem);
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin: 0 0 25px;
+}
+
+.hero-section h1 span {
+    color: var(--accent);
+}
+
+.hero-details {
+    border-left: 2px solid var(--accent);
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.hero-details p {
+    color: #999;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 5px;
+}
+
+.hero-details h3 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.hero-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 20px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.hero-button:hover {
+    background: var(--accent-hover);
+}
+
+.hero-button span {
+    font-family: var(--font-body);
+    font-size: 1.8rem;
+}
+
+/* =========================================
+   2. BĚŽÍCÍ ŘÁDKY KAPEL (Marquee)
+   ========================================= */
+.lineup-marquee-section {
+    background: #080808;
+    border-top: 1px solid #222;
+    border-bottom: 1px solid #222;
+    padding: 26px 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.marquee-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: scrollLeft 450s linear infinite;
+}
+
+.marquee-row[data-direction="right"] .marquee-track {
+    animation: scrollRight 450s linear infinite;
+}
+
+.band-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #141414;
+    border: 1px solid #2c2c2c;
+    padding: 8px 20px 8px 8px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.band-pill:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.band-pill-media {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+.band-pill-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.band-pill-badge {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.band-pill-name {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.band-pill-genre {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* =========================================
+   3. SROVNÁNÍ VSTUPENEK
+   ========================================= */
+.tickets-section {
+    background: #000;
+    color: #fff;
+    padding: 70px 20px;
+}
+
+.tickets-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.ticket-card {
+    position: relative;
+    background: #111;
+    border: 1px solid #292929;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.3s ease;
+}
+
+.ticket-card:hover {
+    border-color: #555;
+}
+
+.ticket-card.recommended {
+    border: 2px solid var(--accent);
+    background: #161013;
+}
+
+.ticket-card .badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ticket-header {
+    border-bottom: 1px solid var(--border-dark);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.ticket-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+}
+
+.ticket-price {
+    font-family: var(--font-display);
+    font-size: 2.3rem;
+    color: var(--accent);
+    margin: 0;
+}
+
+.ticket-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ticket-features li {
+    font-size: 0.9rem;
+    color: #ddd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ticket-features li i {
+    color: var(--accent);
+    width: 16px;
+}
+
+.ticket-features li.disabled {
+    color: #555;
+    text-decoration: line-through;
+}
+
+.ticket-features li.disabled i {
+    color: #555;
+}
+
+.ticket-btn {
+    display: block;
+    text-align: center;
+    padding: 15px;
+    background: #222;
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.25s;
+}
+
+.ticket-btn:hover {
+    background: #333;
+}
+
+.ticket-btn.primary {
+    background: var(--accent);
+}
+
+.ticket-btn.primary:hover {
+    background: var(--accent-hover);
+}
+
+/* =========================================
+   4. PROGRAM (3 DNY + ROZBALENÍ)
+   ========================================= */
+.home-program-section {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 70px 20px;
+    border-top: 1px solid #1f1f1f;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+.program-days-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.program-day-col h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.program-day-col h3 span {
+    font-size: 1rem;
+    color: #999;
+    letter-spacing: 1px;
+}
+
+.day-events-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.mini-event-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #222;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mini-event-row:hover {
+    background: #141414;
+}
+
+.mini-event-row.extra-event {
+    display: none;
+}
+
+.home-program-section.expanded .mini-event-row.extra-event {
+    display: flex;
+}
+
+.mini-event-band {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    color: #fff;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.mini-event-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.mini-event-stage {
+    color: #999;
+}
+
+.mini-event-time {
+    color: var(--accent);
+    font-weight: 900;
+}
+
+.program-expand-wrapper {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.expand-btn {
+    background: transparent;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 14px 32px;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    transition: border-color 0.25s, background 0.25s;
+}
+
+.expand-btn:hover {
+    border-color: var(--accent);
+    background: #141414;
+}
+
+.expand-btn .dots {
+    display: flex;
+    gap: 6px;
+}
+
+.expand-btn .dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    transition: background 0.25s;
+}
+
+.expand-btn:hover .dots span {
+    background: var(--accent);
+}
+
+/* =========================================
+   5. INFO SEKCE (4 KARTY)
+   ========================================= */
+.home-info-section {
+    background: #000;
+    color: #fff;
+    padding: 70px 20px;
+}
+
+.info-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    position: relative;
+    background: #111;
+    border: 1px solid #292929;
+    padding: 35px 22px 25px;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+button.info-card {
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.info-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.info-num {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.info-card i {
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-top: 10px;
+}
+
+.info-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.info-card p {
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.info-more {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.2s ease;
+}
+
+.info-card:hover .info-more {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   DOPLŇKY PRO DETAIL KAPELY V MODÁLU
+   ========================================= */
+.modal-time-box {
+    background: #1a1a1a;
+    border-left: 4px solid var(--accent);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+}
+
+.modal-time-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    margin: 0;
+    color: #fff;
+}
+
+.modal-time-box p {
+    margin: 5px 0 0 0;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.modal-desc {
+    color: #ccc;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 25px 0;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-link-btn {
+    display: block;
+    text-align: center;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.modal-link-btn:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.modal-save-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s ease;
+}
+
+.modal-save-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.modal-save-btn.saved {
+    background: #1e8e3e;
+}
+
+.modal-save-btn.collision {
+    background-color: var(--warning);
+    color: var(--bg-card);
+}
+
+.modal-save-btn.collision:hover {
+    background-color: var(--warning-light);
+}
+
+/* =========================================
+   TABLET & DESKTOP MEDIA QUERIES
+   ========================================= */
+@media (min-width: 768px) {
+    .info-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 992px) {
+    .hero-section {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .hero-button {
+        display: inline-flex;
+        width: fit-content;
+        padding: 18px 60px;
+    }
+
+    .tickets-section,
+    .home-program-section,
+    .home-info-section {
+        padding: 90px 5%;
+    }
+
+    .tickets-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+        gap: 25px;
+    }
+
+    .ticket-card.recommended {
+        padding: 50px 30px;
+        transform: scale(1.03);
+    }
+
+    .program-days-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+    }
+
+    .program-day-col {
+        padding: 0 25px;
+        border-right: 1px solid var(--border-dark);
+    }
+
+    .program-day-col:first-child {
+        padding-left: 0;
+    }
+
+    .program-day-col:last-child {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .info-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+/* =========================================
+   BANNER FOTKY V POPUPU KAPELY (SHODNÝ S LINEUPEM)
+   ========================================= */
+.modal-content.band-modal-content {
+    padding: 0;
+    overflow: hidden;
+}
+
+.modal-media-header {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    background-color: #191919;
+    overflow: hidden;
+}
+
+.modal-band-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-band-badge {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--accent) 0%, #8f002c 100%);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-media-gradient {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 85px;
+    background: linear-gradient(to bottom, transparent, var(--bg-card));
+    pointer-events: none;
+}
+
+.modal-body {
+    padding: 0 1.75rem 2rem;
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+}

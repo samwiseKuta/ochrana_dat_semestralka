@@ -1,209 +1,480 @@
 @import url("lib/lib.css");
+
 /* ==========================================================================
-SCÉNY (STAGE.HTML) STYLY
+   HLAVIČKA STRÁNKY & PŘEPÍNACÍ TLAČÍTKA SCÉN (TABS)
    ========================================================================== */
 main section.stage-header {
-    background-color: #050505;
-    color: #ffffff;
-    padding: 2rem 1.5rem 1.5rem;
+    padding: 2.5rem 1.25rem 1.5rem;
 }
 
-.stage-header p:first-child {
+.stage-header p:first-of-type {
     font-size: 0.75rem;
-    color: #888;
+    color: var(--accent);
+    font-weight: 900;
     letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 0.5rem;
+    margin: 0 0 0.5rem 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 .stage-header h1 {
-    font-size: 2.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
     font-weight: 900;
     text-transform: uppercase;
     margin: 0 0 0.8rem 0;
-    line-height: 1.1;
+    line-height: 0.95;
     letter-spacing: 1px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
 }
 
-.stage-header p:last-child {
-    color: #aaa;
+.stage-header p:last-of-type {
+    color: #d4d4d4;
     font-size: 0.95rem;
-    margin: 0;
+    margin: 0 0 1.75rem 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
+.stage-quick-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
 
-.stages-container {
-    background-color: #050505;
-    padding: 0 1.5rem 3rem;
+.quick-stage-btn {
     display: flex;
-    flex-direction: column;
-    gap: 2rem;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(18, 18, 18, 0.9);
+    border: 1px solid #2b2b2b;
+    padding: 0.95rem 1rem;
+    color: #ffffff;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.quick-stage-btn:hover {
+    border-color: var(--accent);
+    background-color: #191919;
+}
+
+.quick-stage-btn.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.quick-stage-num {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--accent);
+    transition: color 0.2s ease;
+}
+
+.quick-stage-btn.active .quick-stage-num {
+    color: #ffffff;
+}
+
+.quick-stage-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   ZOBRAZENÍ POUZE AKTIVNÍ KARTY SCÉNY
+   ========================================================================== */
+.stages-container {
+    background-color: transparent;
+    padding: 0.5rem 1.25rem 4rem;
+    box-sizing: border-box;
+}
+
+.loading-msg {
+    color: #d4d4d4;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+}
 
 .stage-card {
-    background-color: #111111;
-    border: 1px solid #222222;
+    display: none;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-dark);
     padding: 1.8rem;
     position: relative;
     box-sizing: border-box;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeInStage 0.25s ease;
+}
+
+.stage-card.active {
+    display: flex;
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(255, 0, 79, 0.12);
+}
+
+@keyframes fadeInStage {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .stage-card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
 }
 
-.stage-number {
-    font-size: 1.1rem;
+.stage-badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1b1b1b;
+    border: 1px solid #2d2d2d;
+    padding: 5px 12px;
+    font-size: 0.72rem;
     font-weight: 900;
-    color: #666;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
 }
 
 .stage-icon {
-    color: #ff003c;
+    color: var(--accent);
     font-size: 1.5rem;
 }
 
-.stage-type {
-    color: #ff003c;
-    font-size: 0.75rem;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin: 0 0 0.4rem 0;
-}
-
 .stage-title {
-    font-size: 2rem;
+    font-family: var(--font-display);
+    font-size: 2.3rem;
     font-weight: 900;
-    margin: 0 0 0.8rem 0;
+    margin: 0 0 0.65rem 0;
     text-transform: uppercase;
-    color: #fff;
-    letter-spacing: 1px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    line-height: 1;
 }
 
 .stage-desc {
-    color: #aaa;
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin: 0 0 1rem 0;
+    color: #b5b5b5;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 0 0 1.4rem 0;
 }
 
-.stage-capacity {
-    font-size: 0.9rem;
+.stage-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: #181818;
+    border: 1px solid var(--border-dark);
+}
+
+.stage-spec-item {
+    padding: 0.85rem 0.6rem;
+    text-align: center;
+    border-right: 1px solid var(--border-dark);
+}
+
+.stage-spec-item:last-child {
+    border-right: none;
+}
+
+.spec-label {
+    display: block;
+    font-size: 0.65rem;
     font-weight: 900;
-    color: #fff;
+    color: #888888;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.spec-value {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.spec-value span {
+    color: var(--accent);
+}
+
+/* ==========================================================================
+   PROGRAM SCÉNY S PŘEPÍNAČEM DNŮ (PÁ / SO / NE)
+   ========================================================================== */
+.stage-schedule {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.stage-schedule-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+    gap: 10px;
+}
+
+.stage-schedule-top h3 {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: #888888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.stage-day-tabs {
+    display: inline-flex;
+    background: #1a1a1a;
+    border: 1px solid #2c2c2c;
+}
+
+.stage-day-tab {
+    background: transparent;
+    border: none;
+    color: #888888;
+    padding: 6px 12px;
+    font-size: 0.72rem;
+    font-weight: 900;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin: 0 0 1.5rem 0;
-    border-bottom: 1px solid #222;
-    padding-bottom: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
+.stage-day-tab:hover {
+    color: #ffffff;
+}
 
-.stage-schedule h3 {
-    font-size: 0.85rem;
-    color: #888;
-    letter-spacing: 1.5px;
-    margin: 0 0 0.8rem 0;
+.stage-day-tab.active {
+    background-color: var(--accent);
+    color: #ffffff;
 }
 
 .stage-events-list {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    max-height: 220px;
-    overflow-y: auto;
-    margin-bottom: 1.5rem;
-    padding-right: 5px;
-}
-
-
-.stage-events-list::-webkit-scrollbar {
-    width: 4px;
-}
-.stage-events-list::-webkit-scrollbar-thumb {
-    background: #ff003c;
+    gap: 0.65rem;
 }
 
 .stage-event-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     background: #181818;
-    padding: 0.6rem 0.8rem;
-    border-left: 3px solid #ff003c;
+    border: 1px solid #242424;
+    padding: 0.55rem 0.75rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stage-event-item:hover {
+    border-color: #3d3d3d;
+    background: #1e1e1e;
+}
+
+.stage-event-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+}
+
+.stage-event-media {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid #2e2e2e;
+    overflow: hidden;
+}
+
+.stage-event-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.stage-event-badge {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    align-items: center;
+    justify-content: center;
 }
 
 .event-time-info {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    min-width: 0;
 }
 
 .event-time {
-    font-size: 0.75rem;
-    color: #ff003c;
-    font-weight: bold;
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
 .event-title {
-    font-size: 0.9rem;
-    color: #fff;
-    font-weight: bold;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.no-events {
+    color: #777777;
+    font-size: 0.85rem;
+    padding: 1rem;
+    background: #161616;
+    border: 1px dashed #292929;
+    text-align: center;
+    margin: 0;
 }
 
 .stage-save-btn {
     background: transparent;
-    border: 1px solid #444;
-    color: #fff;
-    width: 32px;
-    height: 32px;
+    border: 1px solid #333333;
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    flex-shrink: 0;
     transition: all 0.2s ease;
 }
 
-.stage-save-btn.saved {
-    background: #ff003c;
-    border-color: #ff003c;
+.stage-save-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
 }
 
+.stage-save-btn.saved {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Kolize na stage */
+.stage-event-item.has-collision {
+    border: 1px solid var(--warning);
+    background-color: #18130e;
+}
+
+.stage-event-item.has-collision:hover {
+    border-color: var(--warning-light);
+    background-color: #1f1811;
+}
+
+.stage-event-item.has-collision .event-time {
+    color: var(--warning-light);
+}
+
+.stage-collision-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: var(--warning-light);
+}
+
+.stage-save-btn.saved.collision {
+    background-color: var(--warning);
+    border-color: var(--warning);
+    color: var(--bg-card);
+}
+
+.stage-save-btn.saved.collision:hover {
+    background-color: var(--warning-light);
+    border-color: var(--warning-light);
+}
 
 .view-program-btn {
     display: block;
     text-align: center;
     background: transparent;
-    border: 1px solid #ff003c;
-    color: #ff003c;
-    padding: 0.8rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.9rem;
     text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: bold;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     letter-spacing: 1px;
+    text-transform: uppercase;
     transition: all 0.2s ease;
 }
 
 .view-program-btn:hover {
-    background: #ff003c;
-    color: #fff;
+    background: var(--accent);
+    color: #ffffff;
 }
 
-
 @media (min-width: 768px) {
-    main section.stage-header, .stages-container {
-        max-width: 900px;
+    main section.stage-header,
+    .stages-container {
+        max-width: 960px;
         margin: 0 auto;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    main section.stage-header {
+        padding-top: 3rem;
+    }
+
+    .stage-quick-nav {
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .stages-container {
+        display: block;
+        padding-bottom: 4rem;
+    }
+
+    .stage-card {
+        padding: 2.5rem;
+    }
+
+    .stage-card.active {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    .stage-action {
+        grid-column: 1 / -1;
     }
 }

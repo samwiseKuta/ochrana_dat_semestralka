@@ -1,116 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/tickets.css">
-    <title>Listky</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Vstupenky | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
     <script src="../js/tickets.js" defer></script>
 </head>
 <body>
-      <header>
+   <header>
         <div class="logo-wrapper">
-        <a href="../../index.html">
-            <h1>ROCK<span>STORM</span></h1>
-            <p>10 years</p>
-        </a>
-    </div>
-       <button class="menu-toggle" aria-label="Otevřít menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+            <a href="../../index.html">
+                <h1>ROCK<span>STORM</span></h1>
+                <p>10 years</p>
+            </a>
+        </div>
 
-    <nav class="navMenu">
-        <a href="program.html">Program</a>
-        <a href="lineup.html">Účinkující</a>
-        <a href="stage.html">Stage</a>
-        <a href="info.html">Info</a>
-        <a href="schedule.html">Můj harmonogram</a>
-        <a href="login.html">Přihlášení</a>
-        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
-    </nav>
+        <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <a href="../../index.html">Domov</a>
+            <a href="program.html">Program</a>
+            <a href="stage.html">Stage</a>
+            <a href="lineup.html">Účinkující</a>
+            <a href="info.html">Informace</a>
+            <a href="tickets.html" class="cta-btn active">Koupit lístky</a>
+
+            <!-- Ikona účtu s rozbalovacím menu -->
+            <div class="account-dropdown">
+                <button class="account-btn" id="accountBtn" aria-label="Účet" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <a href="schedule.html"><i class="fa-regular fa-calendar-check"></i> Můj harmonogram</a>
+                    <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Přihlášení</a>
+                </div>
+            </div>
+        </nav>
     </header>
+
     <main>
-    <section>
-        <p>Oficiální vstupenky</p>
-        <h1>BUĎ U TOHO.</h1>
-        <p>Vyber si vstupenku. Zbytek už bude hlasitý.</p>
-    </section>
+        <section class="tickets-header">
+            <p class="eyebrow">OFICIÁLNÍ VSTUPENKY · 12. – 14. ČERVNA 2027</p>
+            <h1>BUĎ U TOHO.</h1>
+            <p class="subtitle">Vyber si vstupenky na 10. ročník v pražských Letňanech. Můžeš libovolně kombinovat různé typy v jedné objednávce.</p>
+        </section>
 
-    <section>
-        <form id="ticketForm">
+        <section class="tickets-content">
+            <form id="ticketForm" class="ticket-form" novalidate>
+                
+                <!-- KROK 01: VÝBĚR A KOMBINACE VSTUPENEK -->
+                <div class="form-block">
+                    <div class="form-section-head">
+                        <span class="step-num">01</span>
+                        <h2>VYBER VSTUPENKY A POČET KUSŮ</h2>
+                    </div>
 
-            <ul>
-    <li>
-        <input type="radio" id="jednodenni"
-            name="ticketType" value="Jednodenní"
-            data-price="1890" checked>
-        <label for="jednodenni">Jednodenní</label>
-        <span>Cena: 1 890 Kč</span>
-    </li>
+                    <ul class="ticket-tiers">
+                        <!-- JEDNODENNÍ -->
+                        <li class="ticket-card" data-type="Jednodenní" data-price="1890">
+                            <div class="tier-body">
+                                <div class="ticket-card-top">
+                                    <span class="ticket-badge-outline">1 DEN</span>
+                                    <span class="ticket-active-pill">VYBRÁNO</span>
+                                </div>
+                                <h3>JEDNODENNÍ</h3>
+                                <p class="ticket-desc">Ideální volba, pokud míříš na konkrétní headlinery jednoho dne.</p>
+                                <div class="ticket-price-row">
+                                    <span class="ticket-price">1 890 Kč</span>
+                                    <span class="ticket-price-note">/ osoba</span>
+                                </div>
+                                <ul class="ticket-features">
+                                    <li><i class="fa-solid fa-check"></i> Vstup na 1 vybraný den</li>
+                                    <li><i class="fa-solid fa-check"></i> Přístup ke všem 4 stagím</li>
+                                    <li><i class="fa-solid fa-check"></i> Základní festivalová zóna</li>
+                                    <li class="disabled"><i class="fa-solid fa-xmark"></i> Stanové městečko</li>
+                                </ul>
 
-    <li>
-        <input type="radio" id="fullfestival"
-            name="ticketType" value="Fullfestival"
-            data-price="4290">
-        <label for="fullfestival">Fullfestival</label>
-        <span>Cena: 4 290 Kč</span>
-    </li>
+                                <div class="card-qty-bar">
+                                    <span class="card-qty-label">POČET KUSŮ</span>
+                                    <div class="quantity-controls">
+                                        <button type="button" class="qty-minus" aria-label="Snížit počet Jednodenní">−</button>
+                                        <input type="number" class="qty-input" value="0" min="0" max="8" readonly aria-label="Počet vstupenek Jednodenní">
+                                        <button type="button" class="qty-plus" aria-label="Zvýšit počet Jednodenní">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
 
-    <li>
-        <input type="radio" id="vipstorm"
-            name="ticketType" value="Vipstorm"
-            data-price="7490">
-        <label for="vipstorm">Vipstorm</label>
-        <span>Cena: 7 490 Kč</span>
-    </li>
-</ul>
+                        <!-- FULLFESTIVAL -->
+                        <li class="ticket-card featured" data-type="Fullfestival" data-price="4290">
+                            <span class="popular-badge">NEJOBLÍBENĚJŠÍ</span>
+                            <div class="tier-body">
+                                <div class="ticket-card-top">
+                                    <span class="ticket-badge-outline">3 DNY</span>
+                                    <span class="ticket-active-pill">VYBRÁNO</span>
+                                </div>
+                                <h3>FULLFESTIVAL</h3>
+                                <p class="ticket-desc">Kompletní třídenní festivalový zážitek od prvního riffu po finále.</p>
+                                <div class="ticket-price-row">
+                                    <span class="ticket-price">4 290 Kč</span>
+                                    <span class="ticket-price-note">/ 3 dny</span>
+                                </div>
+                                <ul class="ticket-features">
+                                    <li><i class="fa-solid fa-check"></i> Vstup na všechny 3 dny</li>
+                                    <li><i class="fa-solid fa-check"></i> Přístup ke všem 4 stagím</li>
+                                    <li><i class="fa-solid fa-check"></i> Stanové městečko zdarma</li>
+                                    <li><i class="fa-solid fa-check"></i> Speciální výroční merch</li>
+                                </ul>
 
-            <div>
-                <div>
-                    <p>Počet vstupenek</p>
-                    <p>Max. 8 na objednávku</p>
+                                <div class="card-qty-bar">
+                                    <span class="card-qty-label">POČET KUSŮ</span>
+                                    <div class="quantity-controls">
+                                        <button type="button" class="qty-minus" aria-label="Snížit počet Fullfestival">−</button>
+                                        <input type="number" class="qty-input" value="0" min="0" max="8" readonly aria-label="Počet vstupenek Fullfestival">
+                                        <button type="button" class="qty-plus" aria-label="Zvýšit počet Fullfestival">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- VIPSTORM -->
+                        <li class="ticket-card" data-type="Vipstorm" data-price="7490">
+                            <div class="tier-body">
+                                <div class="ticket-card-top">
+                                    <span class="ticket-badge-outline">3 DNY · VIP</span>
+                                    <span class="ticket-active-pill">VYBRÁNO</span>
+                                </div>
+                                <h3>VIPSTORM</h3>
+                                <p class="ticket-desc">Maximální komfort, vlastní tribuna u pódia a vstup bez čekání.</p>
+                                <div class="ticket-price-row">
+                                    <span class="ticket-price">7 490 Kč</span>
+                                    <span class="ticket-price-note">/ 3 dny</span>
+                                </div>
+                                <ul class="ticket-features">
+                                    <li><i class="fa-solid fa-check"></i> Vstup na všechny 3 dny</li>
+                                    <li><i class="fa-solid fa-check"></i> VIP tribuna s výhledem na Main Stage</li>
+                                    <li><i class="fa-solid fa-check"></i> Vlastní bar a splachovací toalety</li>
+                                    <li><i class="fa-solid fa-check"></i> Meet &amp; Greet s vybranými kapelami</li>
+                                </ul>
+
+                                <div class="card-qty-bar">
+                                    <span class="card-qty-label">POČET KUSŮ</span>
+                                    <div class="quantity-controls">
+                                        <button type="button" class="qty-minus" aria-label="Snížit počet Vipstorm">−</button>
+                                        <input type="number" class="qty-input" value="0" min="0" max="8" readonly aria-label="Počet vstupenek Vipstorm">
+                                        <button type="button" class="qty-plus" aria-label="Zvýšit počet Vipstorm">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
 
-                <div>
-                    <button type="button" id="minus">−</button>
+                <!-- KROK 02: KONTAKTNÍ ÚDAJE -->
+                <div class="form-box">
+                    <div class="form-section-head">
+                        <span class="step-num">02</span>
+                        <h2>KONTAKTNÍ ÚDAJE</h2>
+                    </div>
+                    <p class="contact-sub">Na uvedený e-mail odešleme PDF vstupenky s QR kódem ihned po zaplacení.</p>
 
-                    <input type="number" id="ticketCount"
-                        value="1" min="1" max="8" readonly>
+                    <div class="contact-inputs-grid">
+                        <div class="input-group">
+                            <label for="name">Jméno *</label>
+                            <input type="text" id="name" placeholder="Např. Jan" required>
+                        </div>
 
-                    <button type="button" id="plus">+</button>
+                        <div class="input-group">
+                            <label for="surname">Příjmení *</label>
+                            <input type="text" id="surname" placeholder="Např. Novák" required>
+                        </div>
+
+                        <div class="input-group input-full">
+                            <label for="email">E-mail pro doručení vstupenek *</label>
+                            <input type="email" id="email" placeholder="jan.novak@email.cz" required>
+                        </div>
+                    </div>
+
+                    <div class="security-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Bezpečná platba kartou nebo Apple / Google Pay · E-ticket ihned do e-mailu</span>
+                    </div>
                 </div>
-            </div>
 
-            <div>
-                <p>Kontaktní údaje</p>
-                <p>Jméno a příjmení</p>
+                <!-- SOUHRN A TLAČÍTKO K PLATBĚ -->
+                <div class="checkout-bar">
+                    <div class="checkout-price-wrap">
+                        <span class="checkout-label">CELKEM K ÚHRADĚ (VČ. DPH)</span>
+                        <p id="totalPrice">4 290 Kč</p>
+                        <p id="orderSummary" class="checkout-summary-text">1× Fullfestival</p>
+                    </div>
 
-                <input type="text" id="name"
-                    placeholder="Jméno" required>
-
-                <input type="text" id="surname"
-                    placeholder="Příjmení" required>
-
-                <input type="email" id="email"
-                    placeholder="E-mail" required>
-
-                <div>
-                    <img src="" alt="">
-                    <p>Bezpečná platba · E-ticket ihned do e-mailu</p>
+                    <button type="submit" class="checkout-submit-btn">
+                        POKRAČOVAT K PLATBĚ <i class="fa-solid fa-arrow-right"></i>
+                    </button>
                 </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col social-col">
+                <h3>Sociální sítě</h3>
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i> Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify playlist">
+                            <i class="fa-brands fa-spotify"></i> Spotify
+                        </a>
+                    </li>
+                </ul>
             </div>
 
-            <div>
-                <p>Celkem k úhradě</p>
-                <p id="totalPrice">1 500 Kč</p>
-
-                <button type="submit">Pokračovat k platbě</button>
+            <div class="footer-brand">
+                <h2>ROCK<span>STORM</span></h2>
+                <p class="highlight">10. ročník / 2027</p>
+                <p>12. – 14. června 2027</p>
+                <p>Praha, Letiště Letňany</p>
             </div>
 
-        </form>
-    </section>
-</main>
+            <div class="footer-col contact-col">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
+                    <li>Tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
+                    <li>Adresa: Letiště Letňany 123,<br>140 00 Praha</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2027 RockStorm Festival.</p>
+        </div>
+    </footer>
 </body>
 </html>

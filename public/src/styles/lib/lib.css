@@ -1,34 +1,74 @@
 /* ==========================================================================
-   ZÁKLADNÍ NASTAVENÍ (RESET)
+   PROMĚNNÉ & ZÁKLADNÍ NASTAVENÍ (RESET)
    ========================================================================== */
+:root {
+    --accent: #ff004f;
+    --accent-hover: #d40042;
+    --warning: #ff9500;
+    --warning-light: #ffb84d;
+    --bg-dark: #000000;
+    --bg-card: #121212;
+    --bg-card-hover: #171717;
+    --border-dark: #262626;
+    --font-display: Impact, 'Arial Narrow', sans-serif;
+    --font-body: 'Arial', sans-serif;
+}
+
+html,
+body {
+    min-height: 100%;
+}
 
 body {
-    font-family: 'Arial', sans-serif; 
-    background-color: #000; 
-    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: #ffffff;
 }
 
 main {
-    background-image: url('../../assets/background.png');
+    flex: 1;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.75)),
+        url('../../assets/background.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-/* ==========================================================================
-   HLAVIČKA - ZÁKLADNÍ (MOBILNÍ) ZOBRAZENÍ
-   ========================================================================== */
-header {
-    background-color: #000000; 
+main section {
+    background-color: transparent;
+    color: #ffffff;
+    font-family: var(--font-body);
+    max-width: 100%;
+    padding: 2rem 1.25rem;
+    box-sizing: border-box;
     display: flex;
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 1rem 1.5rem; 
-    border-bottom: 1px solid #1a1a1a;
-    position: relative;
+    flex-direction: column;
+    gap: 1.5rem;
 }
 
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   HLAVIČKA & NAVIGACE - MOBILNÍ ZOBRAZENÍ
+   ========================================================================== */
+header {
+    background-color: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #1a1a1a;
+    position: relative;
+    z-index: 1000;
+}
 
 .logo-wrapper a {
     text-decoration: none;
@@ -37,33 +77,34 @@ header {
 }
 
 .logo-wrapper h1 {
-    font-size: 1.5rem; 
+    font-size: 1.5rem;
     font-weight: 900;
     text-transform: uppercase;
-    color: #fff;
+    color: #ffffff;
     line-height: 1;
     letter-spacing: 1px;
-    margin-bottom: 0px;
+    margin: 0;
 }
 
 .logo-wrapper h1 span {
-    color: #ff004f; 
+    color: var(--accent);
 }
 
 .logo-wrapper p {
     font-size: 0.6rem;
-    color: #888;
+    color: #888888;
     text-transform: uppercase;
     letter-spacing: 3px;
-    margin-top: 0.3rem;
+    margin: 0.3rem 0 0 0;
 }
+
 .logo-wrapper a::after {
     content: none !important;
     display: none;
 }
 
 .menu-toggle {
-    background-color: #ff004f; 
+    background-color: var(--accent);
     border: none;
     padding: 0.5rem;
     border-radius: 4px;
@@ -81,179 +122,409 @@ header {
     display: block;
     width: 20px;
     height: 2px;
-    background-color: #fff;
+    background-color: #ffffff;
 }
 
-
-
 header nav {
-    display: none; 
+    display: none;
     flex-direction: column;
     position: absolute;
-    top: 100%; 
+    top: 100%;
     left: 0;
     width: 100%;
     background-color: #000000;
     padding: 0;
-    z-index: 100;
+    z-index: 1001;
     border-bottom: 2px solid #1a1a1a;
 }
 
-
-header nav.active {
-    display: flex;
+header nav.active,
+.menu-toggle.active + nav {
+    display: flex !important;
 }
 
 header nav a {
     display: flex;
-    justify-content: space-between; 
+    justify-content: space-between;
     align-items: center;
-    color: #fff;
+    color: #ffffff;
     text-decoration: none;
     font-size: 1rem;
     font-weight: 700;
     text-transform: uppercase;
     padding: 1.2rem 1.5rem;
-    border-bottom: 1px solid #1a1a1a; 
+    border-bottom: 1px solid #1a1a1a;
     transition: color 0.2s ease;
 }
 
-
 header a:not(.cta-btn)::after {
     content: '→';
-    color: #555;
+    color: #555555;
     font-size: 1.2rem;
     font-weight: normal;
 }
 
-
-
 header nav a.cta-btn {
-    background-color: #ff004f;
-    color: #fff;
-    border-bottom: none; 
+    background-color: var(--accent);
+    color: #ffffff;
+    border-bottom: none;
 }
-
 
 header nav a.cta-btn::after {
     content: '→';
-    color: #fff;
+    color: #ffffff;
+}
+/* Mobilní zobrazení (levý růžový proužek a zvýraznění) */
+header nav > a:not(.cta-btn).active {
+    color: #ff004f;
+    background-color: rgba(255, 0, 79, 0.08);
+    border-left: 4px solid #ff004f;
+    padding-left: calc(1.5rem - 4px);
 }
 
+header nav .account-menu a.active {
+    color: #ff004f;
+    background-color: rgba(255, 0, 79, 0.08);
+}
+
+.account-dropdown:has(a.active) .account-btn {
+    border-color: #ff004f;
+    color: #ff004f;
+}
 
 /* ==========================================================================
-   DESKTOPOVÉ ZOBRAZENÍ (Media Query)
+   IKONA ÚČTU & DROPDOWN (MOBILNÍ ZOBRAZENÍ)
+   ========================================================================== */
+.account-dropdown {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #0a0a0a;
+}
+
+.account-btn {
+    display: none;
+}
+
+.account-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+header nav .account-menu a {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 1.2rem 1.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+header nav .account-menu a::after {
+    margin-left: auto;
+}
+
+header nav .account-menu a i {
+    color: var(--accent);
+    width: 16px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   HLAVIČKA & ÚČET - DESKTOP (od 992px výše)
    ========================================================================== */
 @media (min-width: 992px) {
     header {
         padding: 0 2rem;
-        height: 80px; 
+        height: 80px;
     }
 
     .logo-wrapper h1 {
         font-size: 2rem;
     }
 
-
     .menu-toggle {
         display: none;
     }
 
-    
     header nav {
-        display: flex; 
+        display: flex !important;
         position: static;
         flex-direction: row;
         align-items: center;
         width: auto;
         padding: 0;
         border: none;
-        gap: 2rem; 
+        gap: 2rem;
     }
 
     header nav a {
-        padding: 0; 
-        border: none; 
+        padding: 0;
+        border: none;
         font-size: 0.85rem;
     }
 
-   
     header nav a:not(.cta-btn)::after {
         content: none;
     }
+    header nav > a:not(.cta-btn) {
+        position: relative;
+        padding-bottom: 6px;
+        transition: color 0.25s ease;
+    }
 
-    
+    header nav > a:not(.cta-btn).active {
+        color: #ffffff;
+        background-color: transparent;
+        border-left: none;
+        padding-left: 0;
+    }
+
+    header nav > a:not(.cta-btn).active::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background-color: #ff004f;
+        box-shadow: 0 0 10px rgba(255, 0, 79, 0.7);
+    }
+
     header nav a.cta-btn {
         display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    width: auto;
-    padding: 17px 20px;
-
-    font-size: 0.85rem;
-    line-height: 1.2;
-
-    flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        padding: 17px 20px;
+        font-size: 0.85rem;
+        line-height: 1.2;
+        flex-shrink: 0;
     }
+
+    .account-dropdown {
+        position: relative;
+        display: inline-flex;
+        width: auto;
+        background: transparent;
+    }
+
+    .account-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #191919;
+        border: 2px solid #333333;
+        color: #ffffff;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+    .account-btn:hover,
+    .account-dropdown.open .account-btn {
+        border-color: var(--accent);
+        color: var(--accent);
+    }
+
+    .account-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 15px);
+        right: 0;
+        min-width: 230px;
+        background: #111111;
+        border: 1px solid #292929;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+        z-index: 1002;
+    }
+
+    .account-dropdown.open .account-menu {
+        display: flex;
+    }
+
+    header nav .account-menu a {
+        padding: 14px 18px;
+        font-size: 0.85rem;
+        border-bottom: 1px solid #222222;
+    }
+
+    header nav .account-menu a:last-child {
+        border-bottom: none;
+    }
+
+    header nav .account-menu a:hover {
+        background: #1e1e1e;
+        color: var(--accent);
+    }
+
+    header nav .account-menu a::after {
+        content: none;
+    }
+    
 }
 
 /* ==========================================================================
-    PATIČKA - ZÁKLADNÍ (MOBILNÍ) ZOBRAZENÍ
+   SPOLEČNÉ MODÁLNÍ OKNO (DETAIL KAPELY I PRAKTICKÉ INFO)
    ========================================================================== */
-/* =========================================
-   ROZLOŽENÍ CELÉ STRÁNKY
-   ========================================= */
-
-html,
-body {
-    min-height: 100%;
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.86);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 1.25rem;
+    box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    min-height: 100vh;
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid #2b2b2b;
+    padding: 2rem 1.75rem;
+    max-width: 450px;
+    width: 100%;
+    position: relative;
+    color: #ffffff;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+    animation: modalPopIn 0.22s ease-out;
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(18, 18, 18, 0.9);
+    border: 1px solid #333333;
+    color: #ffffff;
+    font-size: 1.3rem;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: all 0.2s ease;
+}
+
+.close-modal:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.modal-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin: 0 0 0.4rem 0;
+    text-transform: uppercase;
+}
+
+.modal-content h2 {
+    font-family: var(--font-display);
+    font-size: 2.35rem;
+    font-weight: 900;
+    margin: 0 0 0.35rem 0;
+    padding-right: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.05;
+}
+
+.modal-subtitle {
+    color: #aaaaaa;
+    font-size: 0.9rem;
+    margin: 0 0 1.4rem 0;
+}
+
+.info-modal-body {
+    background: #1a1a1a;
+    border-left: 4px solid var(--accent);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.5rem;
+    color: #cccccc;
+    font-size: 0.95rem;
+    line-height: 1.65;
     display: flex;
     flex-direction: column;
+    gap: 0.75rem;
 }
 
-main {
-    flex: 1;
+.info-modal-body p {
+    margin: 0;
 }
 
-/* =========================================
-   PATIČKA
-   ========================================= */
+.info-modal-body strong {
+    color: #ffffff;
+}
 
+.info-modal-body a {
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.info-modal-body a:hover {
+    color: #ff5c8d;
+}
+
+/* ==========================================================================
+   PATIČKA (FOOTER)
+   ========================================================================== */
 footer {
     width: 100%;
     background-color: #171717;
     color: #ffffff;
     margin-top: auto;
-    padding: 35px 20px 15px;
+    padding: 35px 20px 18px;
     box-sizing: border-box;
 }
-
-
 
 .footer-content {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 30px;
+    gap: 28px;
     max-width: 1200px;
     margin: 0 auto;
     align-items: center;
     text-align: center;
 }
 
-
-
 .footer-brand {
+    order: -1;
     display: flex;
     flex-direction: column;
     gap: 8px;
-     align-items: center;
+    align-items: center;
     text-align: center;
 }
 
@@ -264,7 +535,7 @@ footer {
 }
 
 .footer-brand h2 span {
-    color: #ff004f;
+    color: var(--accent);
 }
 
 .footer-brand p {
@@ -273,26 +544,9 @@ footer {
 }
 
 .footer-brand .highlight {
-    color: #ff004f;
+    color: var(--accent);
     font-weight: bold;
 }
-
-
-
-footer .footer-nav {
-    display: flex;
-    flex-direction: column;
-    position: static;
-    width: 100%;
-    padding: 0;
-    gap: 25px;
-    background: transparent;
-    border: none;
-    align-items: center;
-    justify-content: center;
-}
-
-
 
 .footer-col {
     display: flex;
@@ -304,7 +558,7 @@ footer .footer-nav {
 
 .footer-col h3 {
     margin: 0;
-    color: #ff004f;
+    color: var(--accent);
     font-size: 1rem;
     text-transform: uppercase;
 }
@@ -317,12 +571,14 @@ footer .footer-nav {
     padding: 0;
     margin: 0;
     align-items: center;
+    color: #bbbbbb;
+    font-size: 0.9rem;
 }
 
-
-
-footer .footer-nav a {
-    display: inline-block;
+footer .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     padding: 0;
     border: none;
     background: transparent;
@@ -334,20 +590,19 @@ footer .footer-nav a {
     transition: color 0.2s ease;
 }
 
-footer .footer-nav a::after {
+footer .footer-col a::after {
     content: none;
 }
 
-footer .footer-nav a:hover {
-    color: #ff004f;
+footer .footer-col a:hover {
+    color: var(--accent);
 }
 
-footer .footer-nav a.footer-cta {
-    color: #ff004f;
-    font-weight: bold;
+.footer-socials i {
+    color: var(--accent);
+    width: 16px;
+    text-align: center;
 }
-
-
 
 .footer-bottom {
     max-width: 1200px;
@@ -355,7 +610,7 @@ footer .footer-nav a.footer-cta {
     padding-top: 15px;
     border-top: 1px solid #333333;
     text-align: center;
-    text-align: center;
+    width: 100%;
 }
 
 .footer-bottom p {
@@ -364,57 +619,39 @@ footer .footer-nav a.footer-cta {
     font-size: 0.8rem;
 }
 
-/* =========================================
-   DESKTOP
-   ========================================= */
-
 @media (min-width: 992px) {
-
-
     .footer-content {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-        text-align: left;
-        max-width: 1200px;
-        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: start;
         gap: 50px;
     }
-
 
     .footer-brand {
-        align-items: flex-start;
-        text-align: left;
-        flex: 1;
+        order: 0;
     }
 
-
-    footer .footer-nav {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 50px;
-        width: auto;
-        flex: 2;
+    .social-col {
+        justify-self: end;
+        align-items: flex-end;
+        text-align: right;
     }
 
+    .social-col ul {
+        align-items: flex-end;
+    }
 
-    .footer-col {
+    .contact-col {
+        justify-self: start;
         align-items: flex-start;
         text-align: left;
     }
 
-    .footer-col ul {
+    .contact-col ul {
         align-items: flex-start;
     }
-
 
     .footer-bottom {
-        max-width: 1200px;
         margin: 35px auto 0;
-        text-align: center;
-        width: 100%;
     }
 }

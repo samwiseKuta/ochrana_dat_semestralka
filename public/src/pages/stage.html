@@ -1,100 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/stage.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
-    <title>Stage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Stage | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
+    <script src="../js/stage.js" defer></script>
 </head>
 <body>
-      <header>
+    <header>
         <div class="logo-wrapper">
-        <a href="../../index.html">
-            <h1>ROCK<span>STORM</span></h1>
-            <p>10 years</p>
-        </a>
-    </div>
-       <button class="menu-toggle" aria-label="Otevřít menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+            <a href="../../index.html">
+                <h1>ROCK<span>STORM</span></h1>
+                <p>10 years</p>
+            </a>
+        </div>
 
-    <nav class="navMenu">
-        <a href="program.html">Program</a>
-        <a href="lineup.html">Účinkující</a>
-        <a href="stage.html">Stage</a>
-        <a href="info.html">Info</a>
-        <a href="schedule.html">Můj harmonogram</a>
-        <a href="login.html">Přihlášení</a>
-        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
-    </nav>
+        <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <a href="../../index.html">Domov</a>
+            <a href="program.html">Program</a>
+            <a href="stage.html" class="active">Stage</a>
+            <a href="lineup.html">Účinkující</a>
+            <a href="info.html">Inforamce</a>
+            <a href="tickets.html" class="cta-btn">Koupit lístky</a>
+
+            <!-- Ikona účtu s rozbalovacím menu -->
+            <div class="account-dropdown">
+                <button class="account-btn" id="accountBtn" aria-label="Účet" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <a href="schedule.html"><i class="fa-regular fa-calendar-check"></i> Můj harmonogram</a>
+                    <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Přihlášení</a>
+                </div>
+            </div>
+        </nav>
     </header>
+
     <main>
-    <section class="stage-header">
-        <p>Festivalová mapa</p>
-        <h1>4 STAGE.<br>JEDNA BOUŘE.</h1>
-        <p>Každá má vlastní charakter. Žádná tě nenechá v klidu.</p>
-    </section>
+        <section class="stage-header">
+            <p>ZVUK · SVĚTLA · ENERGIE</p>
+            <h1>4 STAGE.<br>JEDNA BOUŘE.</h1>
+            <p>Od monumentálního open-air pódia po syrový klubový underground. Vyber si svou scénu.</p>
+            
+            <!-- Rychlá navigace na konkrétní stage (naplní JS z XML) -->
+            <div id="stageQuickNav" class="stage-quick-nav"></div>
+        </section>
 
+        <section id="stagesContainer" class="stages-container">
+            <p class="loading-msg">Načítám scény...</p>
+        </section>
+    </main>
 
-    <section id="stagesContainer" class="stages-container">
-        <p style="color: #aaa; text-align: center;">Načítám scény z XML...</p>
-    </section>
-</main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col social-col">
+                <h3>Sociální sítě</h3>
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i> Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify playlist">
+                            <i class="fa-brands fa-spotify"></i> Spotify
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-<footer>
-  <div class="footer-content">
-    
+            <div class="footer-brand">
+                <h2>ROCK<span>STORM</span></h2>
+                <p class="highlight">10. ročník / 2027</p>
+                <p>12. – 14. června 2027</p>
+                <p>Praha, Letiště Letňany</p>
+            </div>
 
-    <div class="footer-brand">
-      <h2>ROCK<span>STORM</span></h2>
-      <p class="highlight">10. ročník / 2027</p>
-      <p>12. – 14. června 2027</p>
-      <p>Praha, Letiště Letňany</p>
-    </div>
+            <div class="footer-col contact-col">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
+                    <li>Tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
+                    <li>Adresa: Letiště Letňany 123,<br>140 00 Praha</li>
+                </ul>
+            </div>
+        </div>
 
-
-    <nav class="footer-nav" aria-label="Sekundární navigace">
-      
-      <div class="footer-col">
-        <h3>Festival</h3>
-        <ul>
-          <li><a href="program.html">Program</a></li>
-          <li><a href="lineup.html">Účinkující</a></li>
-          <li><a href="stage.html">Stage</a></li>
-          <li><a href="info.html">Info</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Návštěvník</h3>
-        <ul>
-          <li><a href="" class="footer-cta">Koupit lístky</a></li>
-          <li><a href="schedule.html">Můj harmonogram</a></li>
-          <li><a href="login.html">Přihlášení</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-col contact-col">
-        <h3>Kontakt</h3>
-        <ul>
-          <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
-          <li>tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
-          <li>adresa: Letiště Letňany 123,<br>140 00 Praha</li>
-        </ul>
-      </div>
-
-    </nav>
-  </div>
-
-
-  <div class="footer-bottom">
-    <p>&copy; 2027 RockStorm Festival.</p>
-  </div>
-</footer>
-  <script src="../js/lib/auth.js" defer></script>
-<script src="../js/stage.js" defer></script>
+        <div class="footer-bottom">
+            <p>&copy; 2027 RockStorm Festival.</p>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,87 +1,114 @@
+function getProgramCollisionReason(ev, savedEv) {
+    if (ev.id === savedEv.id) return null;
+    if (ev.date !== savedEv.date) return null;
+    if (!ev.range || !savedEv.range) return null;
+
+    const overlapStart = Math.max(ev.range.start, savedEv.range.start);
+    const overlapEnd = Math.min(ev.range.end, savedEv.range.end);
+    const overlapMins = overlapEnd - overlapStart;
+
+    if (overlapMins <= 0) return null;
+
+    if (ev.range.start === savedEv.range.start) {
+        return `Začíná ve stejný čas (${ev.range.startStr}) jako ${savedEv.perfName} na ${savedEv.venueName} (překryv ${overlapMins} min).`;
+    }
+
+    if (savedEv.range.start < ev.range.start) {
+        return `${savedEv.perfName} (${savedEv.range.startStr}–${savedEv.range.endStr}) hraje moc dlouho – nestihneš začátek (překryv ${overlapMins} min).`;
+    }
+
+    return `Hraje až do ${ev.range.endStr}, takže nestihneš začátek ${savedEv.perfName} v ${savedEv.range.startStr} (překryv ${overlapMins} min).`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     const programList = document.getElementById("programList");
     if (!programList) return;
 
     let currentFilters = {
-        date: "2027-06-12",
+        dates: ["2027-06-12"],
         stage: "all",
         genre: "all"
     };
 
     let xmlDoc = null;
-    let allEvents = []; 
+    let allEvents = [];
+    let highlightedBand = null;
 
     try {
-        const response = await fetch("../data/data.xml"); 
-        if (!response.ok) throw new Error("Chyba při načítání XML");
-        const xmlText = await response.text();
-        const parser = new DOMParser();
-        xmlDoc = parser.parseFromString(xmlText, "application/xml");
-        const urlParams = new URLSearchParams(window.location.search);
-        const stageParam = urlParams.get('stage');
+        xmlDoc = await fetchFestivalXml();
 
-        if (stageParam) {
-            currentFilters.stage = stageParam;
-            
-            const stageSelect = document.getElementById("stageFilter");
-            if (stageSelect) {
-                stageSelect.value = stageParam;
-            }
-        }
+        const urlParams = new URLSearchParams(window.location.search);
+        const stageParam = urlParams.get("stage");
+        const dateParam = urlParams.get("date");
+        highlightedBand = urlParams.get("band");
+
         prepareData();
         populateFilters();
 
-        renderProgram();
+        if (stageParam) {
+            currentFilters.stage = stageParam;
+            const stageSelect = document.getElementById("stageFilter");
+            if (stageSelect) stageSelect.value = stageParam;
+        }
 
+        if (dateParam && DAY_LABELS[dateParam]) {
+            currentFilters.dates = [dateParam];
+            document.querySelectorAll(".day-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-date") === dateParam);
+            });
+        }
+
+        renderProgram(true);
         setupListeners();
-
     } catch (error) {
         console.error("Problém s XML:", error);
         programList.innerHTML = "<p>Nepodařilo se načíst program.</p>";
     }
 
-
-
     function prepareData() {
         const events = xmlDoc.querySelectorAll("event");
-        
+
         events.forEach(ev => {
             const id = ev.getAttribute("id");
             const venueRef = ev.getAttribute("venueRef");
             const performerRef = ev.getAttribute("performerRef");
-            
-            const title = ev.querySelector("title").textContent;
-            const date = ev.querySelector("date").textContent;
-            const time = ev.querySelector("time").textContent;
-            
+
+            const title = ev.querySelector("title")?.textContent || "";
+            const date = ev.querySelector("date")?.textContent || "";
+            const time = ev.querySelector("time")?.textContent || "";
+            const duration = Number(ev.querySelector("duration")?.textContent) || 60;
+            const range = buildTimeRange(time, duration);
 
             const venueNode = xmlDoc.querySelector(`venue[id="${venueRef}"]`);
             const venueName = venueNode ? venueNode.querySelector("name").textContent : "Neznámá stage";
-            
 
             const perfNode = xmlDoc.querySelector(`performer[id="${performerRef}"]`);
             const perfName = perfNode ? perfNode.querySelector("name").textContent : "Neznámý";
             const genre = perfNode ? perfNode.querySelector("genre").textContent : "Neznámý";
 
-            allEvents.push({ id, title, date, time, venueId: venueRef, venueName, performerRef, perfName, genre });
+            const rawImg = perfNode?.querySelector("image")?.textContent?.trim() || "";
+            const imagePath = resolveBandImagePath(rawImg, performerRef);
+
+            allEvents.push({
+                id, title, date, time, duration, range,
+                venueId: venueRef, venueName,
+                performerRef, perfName, genre,
+                image: imagePath
+            });
         });
     }
 
     function populateFilters() {
-
         const stageSelect = document.getElementById("stageFilter");
-        const venues = xmlDoc.querySelectorAll("venue");
-        venues.forEach(v => {
+        xmlDoc.querySelectorAll("venue").forEach(v => {
             const option = document.createElement("option");
             option.value = v.getAttribute("id");
             option.textContent = v.querySelector("name").textContent;
             stageSelect.appendChild(option);
         });
 
-
         const genreSelect = document.getElementById("genreFilter");
-        const uniqueGenres = new Set();
-        allEvents.forEach(e => uniqueGenres.add(e.genre));
+        const uniqueGenres = new Set(allEvents.map(e => e.genre));
 
         Array.from(uniqueGenres).sort().forEach(genre => {
             const option = document.createElement("option");
@@ -91,119 +118,167 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
     }
 
-    function renderProgram() {
-        programList.innerHTML = ""; 
+    function renderProgram(shouldScrollToHighlight = false) {
+        programList.innerHTML = "";
 
+        const sortedDates = [...currentFilters.dates].sort();
+        programList.setAttribute("data-cols", sortedDates.length);
 
-        const filteredEvents = allEvents.filter(ev => {
-            const matchDate = ev.date === currentFilters.date;
-            const matchStage = currentFilters.stage === "all" || ev.venueId === currentFilters.stage;
-            const matchGenre = currentFilters.genre === "all" || ev.genre === currentFilters.genre;
-            return matchDate && matchStage && matchGenre;
-        });
+        const isLoggedIn = Boolean(getCurrentUser());
+        const savedEventIds = isLoggedIn ? getSavedEvents() : [];
+        const savedEventObjects = allEvents.filter(e => savedEventIds.includes(e.id));
 
-        document.getElementById("eventCount").textContent = `${filteredEvents.length} VYSTOUPENÍ`;
+        let totalEventsCount = 0;
 
-        if (filteredEvents.length === 0) {
-            programList.innerHTML = "<p>Pro tuto kombinaci filtrů nebyla nalezena žádná vystoupení.</p>";
-            return;
-        }
+        sortedDates.forEach(dateStr => {
+            const dayEvents = allEvents
+                .filter(ev => {
+                    const matchDate = ev.date === dateStr;
+                    const matchStage = currentFilters.stage === "all" || ev.venueId === currentFilters.stage;
+                    const matchGenre = currentFilters.genre === "all" || ev.genre === currentFilters.genre;
+                    return matchDate && matchStage && matchGenre;
+                })
+                .sort((a, b) => {
+                    if (a.range && b.range && a.range.start !== b.range.start) {
+                        return a.range.start - b.range.start;
+                    }
+                    return a.time.localeCompare(b.time);
+                });
 
+            totalEventsCount += dayEvents.length;
 
-        let savedEvents = [];
-        if (typeof getSavedEvents === "function") {
-            savedEvents = getSavedEvents(); 
-        }
+            const dayCol = document.createElement("div");
+            dayCol.className = "program-day-column";
 
-
-        filteredEvents.forEach(ev => {
-            const isSaved = savedEvents.includes(ev.id);
-            const itemDiv = document.createElement("div");
-            itemDiv.className = "program-item"; 
-            
-            itemDiv.innerHTML = `
-                <div class="time-col">
-                    <h2>${ev.time}</h2>
-                </div>
-                <div class="info-col">
-                    <p class="stage-name">${ev.venueName.toUpperCase()}</p>
-                    <h3>${ev.perfName.toUpperCase()}</h3>
-                    <p class="genre">${ev.genre}</p>
-                </div>
-                <div class="action-col">
-                    <button class="toggle-schedule-btn ${isSaved ? 'saved' : ''}" data-id="${ev.id}">
-                        ${isSaved ? '✓' : '☆'}
-                    </button>
+            const label = DAY_LABELS[dateStr] || { title: dateStr, sub: "" };
+            dayCol.innerHTML = `
+                <div class="day-column-header">
+                    <h2>${label.title} <span>${label.sub}</span></h2>
+                    <span class="day-column-count">${dayEvents.length} akcí</span>
                 </div>
             `;
-            programList.appendChild(itemDiv);
+
+            const cardsWrapper = document.createElement("div");
+            cardsWrapper.className = "day-column-cards";
+
+            if (dayEvents.length === 0) {
+                cardsWrapper.innerHTML = `<p class="empty-day-msg">Žádná vystoupení pro zvolené filtry.</p>`;
+            } else {
+                dayEvents.forEach(ev => {
+                    const isSaved = savedEventIds.includes(ev.id);
+
+                    const collisionReasons = isSaved
+                        ? savedEventObjects
+                            .map(savedEv => getProgramCollisionReason(ev, savedEv))
+                            .filter(Boolean)
+                        : [];
+
+                    const hasCollision = collisionReasons.length > 0;
+                    const isHighlighted = highlightedBand && ev.perfName.toLowerCase() === highlightedBand.toLowerCase();
+
+                    const timeRangeText = ev.range
+                        ? `${ev.range.startStr} – ${ev.range.endStr} · ${ev.duration} MIN`
+                        : ev.time;
+
+                    const collisionHtml = hasCollision
+                        ? `
+                            <span class="program-collision-badge">
+                                <i class="fa-solid fa-triangle-exclamation"></i> KOLIZE V HARMONOGRAMU
+                            </span>
+                            <p class="program-collision-note">${collisionReasons[0]}</p>
+                          `
+                        : "";
+
+                    const actionHtml = isLoggedIn
+                        ? `
+                            <div class="program-action">
+                                <button class="toggle-schedule-btn ${isSaved ? "saved" : ""}" data-id="${ev.id}" aria-label="Přidat do harmonogramu">
+                                    ${isSaved ? "✓" : "+"}
+                                </button>
+                            </div>
+                          `
+                        : "";
+
+                    const itemDiv = document.createElement("div");
+                    itemDiv.className = `program-item ${hasCollision ? "has-collision" : ""} ${isHighlighted ? "highlighted-event" : ""}`;
+
+                    itemDiv.innerHTML = `
+                        <div class="program-media">
+                            <img src="${ev.image}" alt="${ev.perfName}" class="program-img"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="program-badge" style="display: none;">${ev.perfName.charAt(0).toUpperCase()}</span>
+                        </div>
+                        <div class="program-info-stack">
+                            <p class="program-when">${timeRangeText}</p>
+                            <p class="program-where">${ev.venueName.toUpperCase()}</p>
+                            <h3 class="program-who">${ev.perfName.toUpperCase()}</h3>
+                            <p class="program-genre">${ev.genre}</p>
+                            ${collisionHtml}
+                        </div>
+                        ${actionHtml}
+                    `;
+                    cardsWrapper.appendChild(itemDiv);
+                });
+            }
+
+            dayCol.appendChild(cardsWrapper);
+            programList.appendChild(dayCol);
         });
 
+        document.getElementById("eventCount").textContent = `${totalEventsCount} VYSTOUPENÍ`;
 
         document.querySelectorAll(".toggle-schedule-btn").forEach(btn => {
-            btn.addEventListener("click", function() {
-                const user = getCurrentUser(); 
-                if (!user) {
+            btn.addEventListener("click", function () {
+                if (!getCurrentUser()) {
                     alert("Pro uložení koncertu se musíš přihlásit!");
                     return;
                 }
-                
-                const eventId = this.getAttribute("data-id");
-                
 
-                const isNowSaved = toggleEvent(eventId); 
-                
-                if (isNowSaved) {
-                    this.innerHTML = "✓";
-                    this.classList.add("saved");
-                } else {
-                    this.innerHTML = "☆";
-                    this.classList.remove("saved");
-                }
+                toggleEvent(this.getAttribute("data-id"));
+                renderProgram(false);
             });
         });
+
+        if (shouldScrollToHighlight && highlightedBand) {
+            const targetEl = programList.querySelector(".highlighted-event");
+            if (targetEl) {
+                setTimeout(() => {
+                    targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                }, 150);
+            }
+        }
     }
 
     function setupListeners() {
-
         document.querySelectorAll(".day-btn").forEach(btn => {
-            btn.addEventListener("click", function() {
-                console.log("furt to jebu")
+            btn.addEventListener("click", function () {
+                const clickedDate = this.getAttribute("data-date");
+                const isAlreadySelected = currentFilters.dates.includes(clickedDate);
 
-                document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
-                this.classList.add("active");
-                
+                if (isAlreadySelected) {
+                    if (currentFilters.dates.length === 1) return;
+                    currentFilters.dates = currentFilters.dates.filter(d => d !== clickedDate);
+                    this.classList.remove("active");
+                } else {
+                    currentFilters.dates.push(clickedDate);
+                    this.classList.add("active");
+                }
 
-                currentFilters.date = this.getAttribute("data-date");
-                renderProgram();
+                highlightedBand = null;
+                renderProgram(false);
             });
         });
 
-
-        document.getElementById("stageFilter").addEventListener("change", function() {
+        document.getElementById("stageFilter").addEventListener("change", function () {
             currentFilters.stage = this.value;
-            renderProgram();
+            highlightedBand = null;
+            renderProgram(false);
         });
 
-
-        document.getElementById("genreFilter").addEventListener("change", function() {
+        document.getElementById("genreFilter").addEventListener("change", function () {
             currentFilters.genre = this.value;
-            renderProgram();
-        });
-    }
-});
-
-
-document.addEventListener('DOMContentLoaded', () => {
-    const menuToggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('button.navMenu');
-
-    if (menuToggle && nav) {
-        menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            nav.classList.toggle('active');
-            const isExpanded = nav.classList.contains('active');
-            menuToggle.setAttribute('aria-expanded', isExpanded);
+            highlightedBand = null;
+            renderProgram(false);
         });
     }
 });

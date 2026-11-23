@@ -1,114 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../styles/info.css">
-    <title>Informace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <title>Praktické informace | RockStorm Festival</title>
+    <script src="../data/data.js" defer></script>
+    <script src="../js/lib/lib.js" defer></script>
+    <script src="../js/info.js" defer></script>
 </head>
 <body>
-      <header>
+    <header>
         <div class="logo-wrapper">
-        <a href="../../index.html">
-            <h1>ROCK<span>STORM</span></h1>
-            <p>10 years</p>
-        </a>
-    </div>
-       <button class="menu-toggle" aria-label="Otevřít menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
+            <a href="../../index.html">
+                <h1>ROCK<span>STORM</span></h1>
+                <p>10 years</p>
+            </a>
+        </div>
 
-    <nav class="navMenu">
-         <a href="program.html">Program</a>
-        <a href="lineup.html">Účinkující</a>
-        <a href="stage.html">Stage</a>
-        <a href="info.html">Info</a>
-        <a href="schedule.html">Můj harmonogram</a>
-        <a href="login.html">Přihlášení</a>
-        <a href="tickets.html" class="cta-btn">Koupit lístky</a>
-    </nav>
+        <button class="menu-toggle" aria-label="Otevřít menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-menu">
+            <a href="../../index.html">Domov</a>
+            <a href="program.html">Program</a>
+            <a href="stage.html">Stage</a>
+            <a href="lineup.html">Účinkující</a>
+            <a href="info.html" class="active">Informace</a>
+            <a href="tickets.html" class="cta-btn">Koupit lístky</a>
+
+            <!-- Ikona účtu s rozbalovacím menu -->
+            <div class="account-dropdown">
+                <button class="account-btn" id="accountBtn" aria-label="Účet" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <div class="account-menu" id="accountMenu">
+                    <a href="schedule.html"><i class="fa-regular fa-calendar-check"></i> Můj harmonogram</a>
+                    <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Přihlášení</a>
+                </div>
+            </div>
+        </nav>
     </header>
+
     <main>
-      <section>
-            <p>Než vyrazíš</p>
+        <section class="info-header">
+            <p>NEŽ VYRAZÍŠ DO LETŇAN</p>
             <h1>PRAKTICKÉ INFO</h1>
-            <p>Všechno důležité pro pohodový festival.</p>
+            <p>Všechno důležité pro pohodový festival bez zbytečných starostí.</p>
         </section>
-        <section>
-          <div>
-            <p>01</p>
-            <p>Areál Letňany</p>
-            <p>Festival se koná na letišti v Letňanech. Vstup A je od metra Letňany, vstup B od parkoviště.</p>
-          </div>
-          <div>
-            <p>02</p>
-            <p>Doprava a parkování</p>
-            <p>Doporučujeme metro C. Parkování P+R je omezené. <strong>Festivalové parkoviště doporučujeme rezervovat předem</strong> – rezervaci proveďte v sekci <a href="https://pvaexpo.cz/cs/">Pva expo praha</a>. Konkrétní místo příjezdu a pokyny pro navigaci obdržíte v potvrzení rezervace.</p>
-          </div>
-          <div>
-            <p>03</p>
-            <p>Jídlo a pití</p>
-            <p>Více než 40 stánků, vegetariánské i bezlepkové varianty a bezplatná místa s pitnou vodou.</p>
-          </div>
-          <div>
-            <p>04</p>
-            <p>Bezbariérovost</p>
-            <p>Zpevněné trasy, vyvýšené platformy, přístupné toalety a asistenční tým v areálu.</p>
-          </div>
+
+        <section class="info-content">
+            <div class="info-cards-grid">
+                <button type="button" class="info-card" data-info-id="areal">
+                    <span class="info-num">01</span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>AREÁL LETŇANY</h3>
+                    <p>Letiště Praha Letňany. Vstup A od metra, vstup B od parkoviště.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="doprava">
+                    <span class="info-num">02</span>
+                    <i class="fa-solid fa-train-subway"></i>
+                    <h3>DOPRAVA A PARKOVÁNÍ</h3>
+                    <p>Metro linky C až na konečnou. Omezené P+R a rezervace míst.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="jidlo">
+                    <span class="info-num">03</span>
+                    <i class="fa-solid fa-burger"></i>
+                    <h3>JÍDLO A PITÍ</h3>
+                    <p>Více než 40 stánků, veganské varianty a pitná voda zdarma.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="bezbarierovost">
+                    <span class="info-num">04</span>
+                    <i class="fa-solid fa-wheelchair"></i>
+                    <h3>BEZBARIÉROVOST</h3>
+                    <p>Zpevněné trasy, vyvýšené platformy a asistenční tým v areálu.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="kempy">
+                    <span class="info-num">05</span>
+                    <i class="fa-solid fa-campground"></i>
+                    <h3>UBYTOVÁNÍ A KEMPY</h3>
+                    <p>Stanové městečko hned u areálu se sprchami a úschovnou.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="cashless">
+                    <span class="info-num">06</span>
+                    <i class="fa-solid fa-credit-card"></i>
+                    <h3>CASHLESS SYSTÉM</h3>
+                    <p>Bezhotovostní platby čipem na náramku nebo kartou.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="pravidla">
+                    <span class="info-num">07</span>
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h3>CO S SEBOU A ŘÁD</h3>
+                    <p>Povolené a zakázané předměty při bezpečnostní kontrole.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+
+                <button type="button" class="info-card" data-info-id="bezpecnost">
+                    <span class="info-num">08</span>
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <h3>ZDRAVOTNÍCI A ZTRÁTY</h3>
+                    <p>Nepřetržitá první pomoc, ochrana sluchu a ztráty a nálezy.</p>
+                    <span class="info-more">Zobrazit detail →</span>
+                </button>
+            </div>
+
+            <!-- Rychlá kontaktní lišta v areálu -->
+            <div class="info-quick-strip">
+                <div class="quick-strip-item">
+                    <span class="strip-label">OTEVÍRACÍ DOBA AREÁLU</span>
+                    <span class="strip-value">DENNĚ <span>12:00 – 02:00</span></span>
+                </div>
+                <div class="quick-strip-item">
+                    <span class="strip-label">INFOPOINT & ZTRÁTY</span>
+                    <span class="strip-value">U HLAVNÍHO <span>VSTUPU A</span></span>
+                </div>
+                <div class="quick-strip-item">
+                    <span class="strip-label">NONSTOP LINKA V AREÁLU</span>
+                    <span class="strip-value"><a href="tel:+420123456789">+420 123 456 789</a></span>
+                </div>
+            </div>
         </section>
+        <!-- INTERAKTIVNÍ MAPA AREÁLU LETŇANY -->
+<!-- INTERAKTIVNÍ MAPA AREÁLU LETŇANY -->
+        <section class="festival-map-section">
+            <div class="map-section-top">
+                <div>
+                    <p class="map-eyebrow">ORIENTACE V AREÁLU</p>
+                    <h2>MAPA FESTIVALU</h2>
+                </div>
+                <div class="map-filters" role="group" aria-label="Filtr zón na mapě">
+                    <button type="button" class="map-filter-btn active" data-filter="all">Vše</button>
+                    <button type="button" class="map-filter-btn" data-filter="stage">Stage</button>
+                    <button type="button" class="map-filter-btn" data-filter="entry">Vstupy &amp; Kemp</button>
+                    <button type="button" class="map-filter-btn" data-filter="service">Služby</button>
+                </div>
+            </div>
+
+            <div class="map-layout">
+                <div class="map-canvas-wrapper">
+                    <img src="../assets/map-3d.png" alt="Mapa areálu RockStorm PVA EXPO Praha Letňany" class="map-3d-image">
+
+                    <!-- 01 MAIN STAGE (na zpevněné ploše vpravo od hal PVA) -->
+                    <button type="button" class="map-pin active" data-pin-id="v01" data-category="stage" style="top: 28%; left: 45%;">
+                        <span class="pin-circle"><i class="fa-solid fa-fire"></i></span>
+                        <span class="pin-label">Thunder Stage</span>
+                    </button>
+
+                    <!-- 02 HANGAR STAGE (uvnitř prostřední haly PVA EXPO) -->
+                    <button type="button" class="map-pin" data-pin-id="v02" data-category="stage" style="top: 26%; left: 32%;">
+                        <span class="pin-circle"><i class="fa-solid fa-volume-high"></i></span>
+                        <span class="pin-label">The Hangar (PVA)</span>
+                    </button>
+
+                    <!-- 03 ALT STAGE (travnatá plocha letiště nahoře vpravo) -->
+                    <button type="button" class="map-pin" data-pin-id="v03" data-category="stage" style="top: 30%; left: 60%;">
+                        <span class="pin-circle"><i class="fa-solid fa-guitar"></i></span>
+                        <span class="pin-label">Sonic Shelter</span>
+                    </button>
+
+                    <!-- 04 UNDERGROUND STAGE (travnatá plocha letiště níže) -->
+                    <button type="button" class="map-pin" data-pin-id="v04" data-category="stage" style="top: 45%; left: 65%;">
+                        <span class="pin-circle"><i class="fa-solid fa-bolt"></i></span>
+                        <span class="pin-label">Rebel Corner</span>
+                    </button>
+
+                    <!-- VSTUP A (hlavní vstup od metra C Letňany / Beladova) -->
+                    <button type="button" class="map-pin" data-pin-id="vstupA" data-category="entry" style="top: 47%; left: 26%;">
+                        <span class="pin-circle pin-secondary">A</span>
+                        <span class="pin-label">VSTUP A (METRO)</span>
+                    </button>
+
+                    <!-- VSTUP B & KEMP (stanové městečko na letišti vpravo dole) -->
+                    <button type="button" class="map-pin" data-pin-id="kemp" data-category="entry" style="top: 55%; left: 62%;">
+                        <span class="pin-circle pin-secondary">B</span>
+                        <span class="pin-label">VSTUP B &amp; KEMP</span>
+                    </button>
+
+                    <!-- GASTRO ZÓNA & 35 STÁNKŮ (střední ulička se stánky) -->
+                    <button type="button" class="map-pin" data-pin-id="gastro" data-category="service" style="top: 39%; left: 50%;">
+                        <span class="pin-circle pin-secondary"><i class="fa-solid fa-burger"></i></span>
+                        <span class="pin-label">STÁNKY &amp; GASTRO</span>
+                    </button>
+
+                    <!-- INFOPOINT & ZDRAVOTNÍCI (u hlavní cesty za Vstupem A) -->
+                    <button type="button" class="map-pin" data-pin-id="infopoint" data-category="service" style="top: 48%; left: 40%;">
+                        <span class="pin-circle pin-secondary">+</span>
+                        <span class="pin-label">INFOPOINT &amp; POMOC</span>
+                    </button>
+                </div>
+
+                <!-- Detailní panel vybraného bodu -->
+                <aside class="map-detail-panel" id="mapDetailPanel">
+                    <span class="map-detail-tag" id="mapDetailTag">01 · HLAVNÍ SCÉNA</span>
+                    <h3 id="mapDetailTitle">MAIN STAGE</h3>
+                    <p id="mapDetailDesc">Největší venkovní pódium s kapacitou 25 000 diváků, monumentální LED stěnou a hlavní večerní show. V bezprostřední blízkosti se nachází také vyvýšená bezbariérová platforma.</p>
+                    <ul class="map-detail-meta" id="mapDetailMeta">
+                        <li><strong>Kapacita:</strong> 25 000 osob</li>
+                        <li><strong>Zázemí:</strong> Bezbariérová tribuna, bary, pitná voda</li>
+                    </ul>
+                    <a href="program.html?stage=v01" id="mapDetailAction" class="map-detail-btn">ZOBRAZIT PROGRAM SCÉNY →</a>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Modální okno pro detail praktických informací -->
+        <div id="infoModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <button class="close-modal" id="closeInfoModalBtn" aria-label="Zavřít">&times;</button>
+                <p id="infoModalNum" class="modal-eyebrow">PRAKTICKÉ INFO · 01</p>
+                <h2 id="infoModalTitle">NÁZEV TÉMATU</h2>
+                <p id="infoModalSubtitle" class="modal-subtitle">Podtitul</p>
+                
+                <div id="infoModalBody" class="info-modal-body"></div>
+            </div>
+        </div>
     </main>
+
     <footer>
-  <div class="footer-content">
-    
+        <div class="footer-content">
+            <div class="footer-col social-col">
+                <h3>Sociální sítě</h3>
+                <ul class="footer-socials">
+                    <li>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i> Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i> Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify playlist">
+                            <i class="fa-brands fa-spotify"></i> Spotify
+                        </a>
+                    </li>
+                </ul>
+            </div>
 
-    <div class="footer-brand">
-      <h2>ROCK<span>STORM</span></h2>
-      <p class="highlight">10. ročník / 2027</p>
-      <p>12. – 14. června 2027</p>
-      <p>Praha, Letiště Letňany</p>
-    </div>
+            <div class="footer-brand">
+                <h2>ROCK<span>STORM</span></h2>
+                <p class="highlight">10. ročník / 2027</p>
+                <p>12. – 14. června 2027</p>
+                <p>Praha, Letiště Letňany</p>
+            </div>
 
+            <div class="footer-col contact-col">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
+                    <li>Tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
+                    <li>Adresa: Letiště Letňany 123,<br>140 00 Praha</li>
+                </ul>
+            </div>
+        </div>
 
-    <nav class="footer-nav" aria-label="Sekundární navigace">
-      
-      <div class="footer-col">
-        <h3>Festival</h3>
-        <ul>
-          <li><a href="program.html">Program</a></li>
-          <li><a href="lineup.html">Účinkující</a></li>
-          <li><a href="stage.html">Stage</a></li>
-          <li><a href="info.html">Info</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Návštěvník</h3>
-        <ul>
-          <li><a href="" class="footer-cta">Koupit lístky</a></li>
-          <li><a href="schedule.html">Můj harmonogram</a></li>
-          <li><a href="login.html">Přihlášení</a></li>
-        </ul>
-      </div>
-      
-      <div class="footer-col contact-col">
-        <h3>Kontakt</h3>
-        <ul>
-          <li>Email: <a href="mailto:info@rockstorm.cz">info@rockstorm.cz</a></li>
-          <li>tel: <a href="tel:+420123456789">+420 123 456 789</a></li>
-          <li>adresa: Letiště Letňany 123,<br>140 00 Praha</li>
-        </ul>
-      </div>
-
-    </nav>
-  </div>
-
-
-  <div class="footer-bottom">
-    <p>&copy; 2027 RockStorm Festival.</p>
-  </div>
-</footer>
-<script src="../js/info.js" defer></script>
+        <div class="footer-bottom">
+            <p>&copy; 2027 RockStorm Festival.</p>
+        </div>
+    </footer>
 </body>
-</html> 
+</html>
