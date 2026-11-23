@@ -14,10 +14,10 @@
 
 ## 1. Úvod
 Tato semestrální práce se soustředí na penetrační testování webové stránky.
-### 1.1
+
 **Účel** tohoto testování je nalezení bezpečnostních hrozeb, jejich vysvětlení a následný návrh
 na napravení.
-### 1.2
+
 **Způsob** testování je rozdělen do dvou sekcí, **Analýza** zdrojového kódu a **Vnější** testování
 zranitelnosti. Pro oba způsoby testování budou použité skenovácí nástroje
 
@@ -42,8 +42,11 @@ aplikace.
 
 ### 3.2. Vnější testování zranitelnosti
 Testování již běžící webové stránky z venku, tedy jestli je zranitelná vůči známým útokům v runtime
-stavu. Testování bude provedeno nástrojem [nuclei](https://github.com/projectdiscovery/nuclei).
-Open-source nástroj který pomocí definovaných předloh neboli templates zkoumá zranitelnosti na dané
-URL adrese.
+stavu. Testování bude provedeno dvěma následujícími nástroji :
+- [nuclei](https://github.com/projectdiscovery/nuclei).
+Open-source nástroj který po spuštění pomocí definovaných předloh neboli templates zkoumá 
+zranitelnosti na cílových URL/IP adresách.
 
+- [PenTest Tools Website Scanner](https://pentest-tools.com/website-vulnerability-scanning/website-scanner/scans/OCJeL1bLl0mdXpmC?view_report=true)
+Webový nástroj umožňující scan webových stránek pro nalezení zranitelností.
 
