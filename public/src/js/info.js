@@ -258,7 +258,68 @@ function setupFestivalMap() {
     });
 }
 
+function setupNetworkDiagnosticWidget() {
+
+if (!window.location.pathname.includes("info.html")) return;
+
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+    if (!user || (user.role !== "administrator" && user.role !== "admin")) {
+        return;
+    }
+
+    const anchor = document.querySelector("main") || document.body;
+    if (!anchor || document.getElementById("stagePingWidget")) return;
+
+    const section = document.createElement("section");
+    section.id = "stagePingWidget";
+    section.style.cssText =
+        "max-width: 900px; margin: 3rem auto; padding: 1.5rem; background: #16161a; border: 1px solid #2c2c35; border-radius: 10px; color: #f5f5f7;";
+
+    section.innerHTML = `
+        <div style="margin-bottom: 1rem;">
+            <span style="font-size: 0.75rem; letter-spacing: 0.12em; color: #ff3b30; font-weight: 700;">TECHNICKÁ DIAGNOSTIKA · CASHLESS & STAGE SÍŤ</span>
+            <h3 style="margin: 0.3rem 0; font-size: 1.35rem;">Test dostupnosti festivalových terminálů</h3>
+            <p style="margin: 0; color: #a1a1aa; font-size: 0.92rem;">Ověř odezvu lokálního uzlu (např. <code>127.0.0.1</code> nebo IP brány stage).</p>
+        </div>
+        <form id="pingDiagnosticForm" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <input type="text" id="pingTargetInput" value="127.0.0.1" placeholder="Zadej IP adresu uzlu"
+                style="flex: 1; min-width: 220px; padding: 0.7rem 0.9rem; background: #0d0d10; border: 1px solid #3a3a45; border-radius: 6px; color: #fff; font-family: monospace;">
+            <button type="submit"
+                style="padding: 0.7rem 1.3rem; background: #ff3b30; color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer;">
+                SPUSTIT PING
+            </button>
+        </form>
+        <pre id="pingDiagnosticOutput" style="display: none; margin-top: 1rem; padding: 1rem; background: #09090b; border: 1px solid #27272a; border-radius: 6px; color: #4ade80; font-size: 0.85rem; overflow-x: auto; white-space: pre-wrap;"></pre>
+    `;
+
+    anchor.appendChild(section);
+
+    const form = document.getElementById("pingDiagnosticForm");
+    const input = document.getElementById("pingTargetInput");
+    const outputEl = document.getElementById("pingDiagnosticOutput");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const ip = input.value.trim();
+        outputEl.style.display = "block";
+        outputEl.textContent = "Testuji spojení...";
+
+        try {
+            const res = await fetch("/api/ping", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ip })
+            });
+            const data = await res.json();
+            outputEl.textContent = `$ ${data.command_executed}\n\n${data.output}`;
+        } catch (err) {
+            outputEl.textContent = "Chyba při komunikaci se serverem: " + err.message;
+        }
+    });
+}
 document.addEventListener('DOMContentLoaded', () => {
     setupInfoModalListeners();
     setupFestivalMap();
+setupNetworkDiagnosticWidget();
 });
+

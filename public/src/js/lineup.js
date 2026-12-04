@@ -120,15 +120,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function setupSearch() {
-        searchInput.addEventListener("input", (e) => {
-            const searchTerm = e.target.value.toLowerCase().trim();
-            const filtered = performersData.filter(band =>
-                band.name.toLowerCase().includes(searchTerm) ||
-                band.genre.toLowerCase().includes(searchTerm)
-            );
-            renderBandList(filtered);
-        });
-    }
+searchInput.addEventListener("input", async (e) => {
+const searchTerm = e.target.value.trim();
+if (!searchTerm) {
+renderBandList(performersData);
+return;
+}
+
+try {
+const res = await fetch(`/api/performers?search=${encodeURIComponent(searchTerm)}`);
+const rows = await res.json();
+const mapped = rows.map((row) => {
+const existing = performersData.find((p) => p.id === String(row.id));
+return (
+existing || {
+id: String(row.id),
+name: row.name,
+genre: row.genre,
+image: resolveBandImagePath(row.image, row.id),
+event: null
+}
+);
+});
+renderBandList(mapped);
+} catch (err) {
+console.error("Chyba vyhledávání:", err);
+}
+});    }
 
     function openModal(band) {
         modalBandName.textContent = band.name.toUpperCase();

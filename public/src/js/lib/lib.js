@@ -1,11 +1,15 @@
 /* ==========================================================================
-   1. SPRÁVA UŽIVATELE A ULOŽENÉHO HARMONOGRAMU (LOCALSTORAGE)
+   1. SPRÁVA UŽIVATELE A ULOŽENÉHO HARMONOGRAMU (API + LOCALSTORAGE CACHE)
    ========================================================================== */
 function getCurrentUser() {
     return JSON.parse(localStorage.getItem("currentUser"));
 }
 
 function logout() {
+    const user = getCurrentUser();
+    if (user) {
+        localStorage.removeItem(`schedule_${user.id}`);
+    }
     localStorage.removeItem("currentUser");
 
     if (window.location.pathname.includes("schedule.html")) {
@@ -21,6 +25,23 @@ function getSavedEvents() {
 
     const saved = localStorage.getItem(`schedule_${user.id}`);
     return saved ? JSON.parse(saved) : [];
+}
+
+// Synchronizuje uložené koncerty ze SQLite databáze do lokální cache
+async function syncSavedEventsFromServer() {
+    const user = getCurrentUser();
+    if (!user) return [];
+
+    try {
+        const res = await fetch(`/api/schedule/${encodeURIComponent(user.id)}`);
+        if (!res.ok) throw new Error("Chyba při načítání harmonogramu ze serveru");
+        const eventIds = await res.json();
+        localStorage.setItem(`schedule_${user.id}`, JSON.stringify(eventIds));
+        return eventIds;
+    } catch (err) {
+        console.warn("Nepodařilo se synchronizovat harmonogram se serverem:", err);
+        return getSavedEvents();
+    }
 }
 
 function toggleEvent(eventId) {
@@ -39,6 +60,14 @@ function toggleEvent(eventId) {
     }
 
     localStorage.setItem(`schedule_${user.id}`, JSON.stringify(saved));
+
+    // Odeslání změny na backend (IDOR zranitelný endpoint podle user.id)
+    fetch(`/api/schedule/${encodeURIComponent(user.id)}/toggle`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ eventId })
+    }).catch((err) => console.error("Chyba při ukládání koncertu na server:", err));
+
     return saved.includes(eventId);
 }
 
@@ -125,6 +154,9 @@ function setupNavigation() {
 function initGlobalHeader() {
     updateAuthUI();
     setupNavigation();
+    if (getCurrentUser()) {
+        syncSavedEventsFromServer();
+    }
 }
 
 if (document.readyState === "loading") {
@@ -134,7 +166,7 @@ if (document.readyState === "loading") {
 }
 
 /* ==========================================================================
-   3. SDÍLENÉ POMOCNÉ FUNKCE PRO XML, DATA, OBRÁZKY A ČASOVÉ KOLIZE
+   3. SDÍLENÉ POMOCNÉ FUNKCE PRO DATA ZE SQLITE API, OBRÁZKY A KOLIZE
    ========================================================================== */
 const DAY_LABELS = {
     "2027-06-12": { title: "PÁTEK", sub: "12. 6.", nice: "Pátek 12. června", short: "PÁ" },
@@ -153,40 +185,68 @@ function resolveBandImagePath(rawImg, perfId, isRootPage = false) {
     return rawImg.startsWith("src/") ? `../${rawImg.slice(4)}` : rawImg;
 }
 
-async function fetchFestivalXml(xmlPath = "../data/data.xml") {
+function escapeXml(str) {
+    return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
+}
+
+// Načte data z /api/festival (SQLite) a zabalí je do XML struktury, kterou očekávají všechny stránky
+async function fetchFestivalXml() {
     const parser = new DOMParser();
 
-    try {
-        const response = await fetch(xmlPath);
-        if (!response.ok) throw new Error(`HTTP chyba (${response.status})`);
-        const xmlText = await response.text();
-        return parser.parseFromString(xmlText, "application/xml");
-    } catch (fetchErr) {
-        console.warn("fetch() pro XML selhal (pravděpodobně file:///), načítám záložní data z data.js.", fetchErr);
+    const response = await fetch("/api/festival");
+    if (!response.ok) throw new Error(`HTTP chyba (${response.status})`);
 
-        if (typeof FALLBACK_FESTIVAL_XML !== "undefined" && FALLBACK_FESTIVAL_XML.trim()) {
-            return parser.parseFromString(FALLBACK_FESTIVAL_XML, "application/xml");
-        }
+    const { venues = [], performers = [], events = [] } = await response.json();
 
-        throw new Error("Nepodařilo se načíst XML ani záložní data z data.js.");
-    }
+    const venuesXml = venues
+        .map(
+            (v) => `
+            <venue id="${escapeXml(v.id)}">
+                <name>${escapeXml(v.name)}</name>
+                <type>${escapeXml(v.type)}</type>
+                <capacity>${escapeXml(v.capacity)}</capacity>
+            </venue>`
+        )
+        .join("");
+
+    const performersXml = performers
+        .map(
+            (p) => `
+            <performer id="${escapeXml(p.id)}">
+                <name>${escapeXml(p.name)}</name>
+                <genre>${escapeXml(p.genre)}</genre>
+                <image>${escapeXml(p.image || "")}</image>
+            </performer>`
+        )
+        .join("");
+
+    const eventsXml = events
+        .map(
+            (e) => `
+            <event id="${escapeXml(e.id)}" venueRef="${escapeXml(e.venue_id)}" performerRef="${escapeXml(e.performer_id)}">
+                <date>${escapeXml(e.event_date)}</date>
+                <time>${escapeXml(e.event_time)}</time>
+                <duration>${escapeXml(e.duration_minutes)}</duration>
+                <title>${escapeXml(e.title)}</title>
+            </event>`
+        )
+        .join("");
+
+    const xmlString = `<?xml version="1.0" encoding="UTF-8"?>
+        <festival name="RockStorm" year="2027">
+            <venues>${venuesXml}</venues>
+            <performers>${performersXml}</performers>
+            <program>${eventsXml}</program>
+        </festival>`;
+
+    return parser.parseFromString(xmlString, "application/xml");
 }
-async function fetchFestivalUsers(jsonPath = "../data/users.json") {
-    try {
-        const response = await fetch(jsonPath);
-        if (!response.ok) throw new Error(`HTTP chyba (${response.status})`);
-        const data = await response.json();
-        return data.users || [];
-    } catch (fetchErr) {
-        console.warn("fetch() pro users.json selhal (pravděpodobně file:///), načítám záložní uživatele z data.js.", fetchErr);
 
-        if (typeof FALLBACK_USERS_JSON !== "undefined" && Array.isArray(FALLBACK_USERS_JSON.users)) {
-            return FALLBACK_USERS_JSON.users;
-        }
-
-        return [];
-    }
-}
 function buildTimeRange(timeStr, durationMinutes = 60) {
     if (!timeStr) return null;
 
@@ -219,12 +279,14 @@ function rangesOverlap(rangeA, rangeB) {
 function findSavedCollision(targetEvent, allEvents, savedIds) {
     if (!targetEvent || !savedIds.includes(targetEvent.id) || !targetEvent.range) return null;
 
-    return allEvents.find((other) => {
-        if (other.id === targetEvent.id) return false;
-        if (!savedIds.includes(other.id)) return false;
-        if (other.date !== targetEvent.date || !other.range) return false;
-        return rangesOverlap(targetEvent.range, other.range);
-    }) || null;
+    return (
+        allEvents.find((other) => {
+            if (other.id === targetEvent.id) return false;
+            if (!savedIds.includes(other.id)) return false;
+            if (other.date !== targetEvent.date || !other.range) return false;
+            return rangesOverlap(targetEvent.range, other.range);
+        }) || null
+    );
 }
 
 function setupModalCloseHandlers(modal, closeBtn) {

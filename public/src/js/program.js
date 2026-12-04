@@ -65,6 +65,37 @@ document.addEventListener("DOMContentLoaded", async () => {
         programList.innerHTML = "<p>Nepodařilo se načíst program.</p>";
     }
 
+function renderReflectedBandBanner() {
+    let banner = document.getElementById("reflectedBandBanner");
+
+    if (!highlightedBand) {
+        if (banner) banner.remove();
+        return;
+    }
+
+    if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "reflectedBandBanner";
+        banner.style.cssText =
+            "margin: 1rem 0; padding: 0.85rem 1.2rem; background: rgba(255, 59, 48, 0.14); border-left: 4px solid #ff3b30; color: #fff; display: flex; justify-content: space-between; align-items: center; border-radius: 6px;";
+        programList.parentNode.insertBefore(banner, programList);
+    }
+
+    // VULNERABLE: Direct innerHTML injection of URL query parameter (?band=...)
+    banner.innerHTML = `
+        <span>Zvýrazněný interpret v programu: <strong>${highlightedBand}</strong></span>
+        <button type="button" id="clearBandHighlightBtn" style="background:none;border:none;color:#ff3b30;cursor:pointer;font-weight:700;">✕ Zrušit</button>
+    `;
+
+    document.getElementById("clearBandHighlightBtn")?.addEventListener("click", () => {
+        highlightedBand = null;
+        const url = new URL(window.location.href);
+        url.searchParams.delete("band");
+        window.history.replaceState({}, "", url);
+        renderProgram(false);
+    });
+}
+
     function prepareData() {
         const events = xmlDoc.querySelectorAll("event");
 
@@ -119,6 +150,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function renderProgram(shouldScrollToHighlight = false) {
+renderReflectedBandBanner();
         programList.innerHTML = "";
 
         const sortedDates = [...currentFilters.dates].sort();

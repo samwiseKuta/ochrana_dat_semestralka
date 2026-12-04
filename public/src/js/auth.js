@@ -60,8 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
         setAuthMode("register");
     }
 
-    // ODESLÁNÍ REGISTRACE
-    registerForm.addEventListener("submit", function (event) {
+    // ODESLÁNÍ REGISTRACE -> POST /api/register
+    registerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const username = document.getElementById("registerUsername").value.trim();
@@ -85,31 +85,35 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const localUsers = JSON.parse(localStorage.getItem("registeredUsers") || "[]");
-        if (localUsers.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-            registerMessage.textContent = "Účet s tímto e-mailem už existuje. Přihlas se.";
-            return;
+        try {
+            const response = await fetch("/api/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                registerMessage.textContent = data.error || "Registrace se nezdařila.";
+                return;
+            }
+
+            registerForm.reset();
+            setAuthMode("login");
+
+            const loginEmailInput = document.getElementById("loginEmail");
+            if (loginEmailInput) loginEmailInput.value = email;
+
+            loginMessage.classList.add("success");
+            loginMessage.textContent = data.message || "Účet byl vytvořen! Nyní se můžeš přihlásit.";
+        } catch (error) {
+            console.error(error);
+            registerMessage.textContent = "Chyba při komunikaci se serverem.";
         }
-
-        localUsers.push({
-            id: "local_" + Date.now(),
-            username: username,
-            email: email,
-            password: password
-        });
-        localStorage.setItem("registeredUsers", JSON.stringify(localUsers));
-
-        registerForm.reset();
-        setAuthMode("login");
-
-        const loginEmailInput = document.getElementById("loginEmail");
-        if (loginEmailInput) loginEmailInput.value = email;
-
-        loginMessage.classList.add("success");
-        loginMessage.textContent = "Účet byl vytvořen! Nyní se můžeš přihlásit.";
     });
 
-    // ODESLÁNÍ PŘIHLÁŠENÍ
+    // ODESLÁNÍ PŘIHLÁŠENÍ -> POST /api/login
     loginForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
@@ -119,27 +123,24 @@ document.addEventListener("DOMContentLoaded", () => {
         loginMessage.classList.remove("success");
 
         try {
-            const fileUsers = await fetchFestivalUsers("../data/users.json");
-            const localUsers = JSON.parse(localStorage.getItem("registeredUsers") || "[]");
-            const allUsers = [...fileUsers, ...localUsers];
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
 
-            const user = allUsers.find(
-                (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
-            );
+            const data = await response.json();
 
-            if (!user) {
-                loginMessage.textContent = "Nesprávný e-mail nebo heslo.";
+            if (!response.ok) {
+                loginMessage.textContent = data.error || "Nesprávný e-mail nebo heslo.";
                 return;
             }
 
-            localStorage.setItem("currentUser", JSON.stringify({
-                id: user.id,
-                username: user.username,
-                email: user.email
-            }));
+            localStorage.setItem("currentUser", JSON.stringify(data.user));
+            await syncSavedEventsFromServer();
 
             loginMessage.classList.add("success");
-            loginMessage.textContent = "Přihlášení proběhlo úspěšně!";
+            loginMessage.textContent = data.message || "Přihlášení proběhlo úspěšně!";
 
             window.location.href = "schedule.html";
         } catch (error) {

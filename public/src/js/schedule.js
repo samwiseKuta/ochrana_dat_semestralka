@@ -69,10 +69,10 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!user) return;
 
     if (userEyebrow) {
-        userEyebrow.textContent = `TVŮJ ROCKSTORM · ${user.username.toUpperCase()}`;
+        userEyebrow.innerHTML = `TVŮJ ROCKSTORM · ${user.username}`;
     }
 
-    const savedEventIds = getSavedEvents();
+    const savedEventIds = await syncSavedEventsFromServer();
 
     function renderEmptyState() {
         countMessage.textContent = "0 uložených vystoupení";

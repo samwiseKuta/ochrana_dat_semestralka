@@ -13,6 +13,10 @@
 ---
 
 ## 1. Úvod
+
+
+!!! Toto README slouží jako popis projektu, dokumentace a návod. Pro okomentovaný výstup z automatických
+skenerů navštivte soubory [SAST-report.md](./SAST-report.md) a [DAST-report.md](./DAST-report.md)
 Tato semestrální práce se soustředí na penetrační testování webové stránky.
 
 **Účel** tohoto testování je nalezení bezpečnostních hrozeb, jejich vysvětlení a následný návrh
@@ -26,7 +30,13 @@ zranitelnosti. Pro oba způsoby testování budou použité skenovácí nástroj
 [Testovaná stránka](http://od.school.samuelkuta.tech/src/pages/stage.html) je námi vytvořená, slouží 
 jako demo hlavního webu pro fiktivní hudebni festival [Rockstorm](http://od.school.samuelkuta.tech/src/pages/stage.html)
 
+Web je navržen tak aby naschvál prezentoval běžné zranitelnosti. Více v sekci 4.
+
 ![screenshot_stránky](./resources/rockstorm-screenshot.png)
+
+### 2.1 Architektura webu
+Web se skládá z jednoduchého backendu (Express.js a SQLite) a frontendu (js/html/css).
+Veškeré backend soubory se nachází v adresáři **src/** a frontend se nacházi v adresáři **public/**
 
 
 ## 3. Pentest
@@ -49,4 +59,52 @@ zranitelnosti na cílových URL/IP adresách.
 
 - [PenTest Tools Website Scanner](https://pentest-tools.com/website-vulnerability-scanning/website-scanner/scans/OCJeL1bLl0mdXpmC?view_report=true)
 Webový nástroj umožňující scan webových stránek pro nalezení zranitelností.
+
+
+## 4. Zabudované zranitelnosti a jejich spouštění
+
+- **SQL Injection**
+Tento útok můžeme provést např. při přihlašování uživatele, nebo při vyhledávání účinkujících
+
+Při přihlášení:
+Stačí zadat `admin@rockstorm.cz' --` do přihlašovacího pole, a s jakýmkoliv heslem se přihlásíme
+jako admin uživatel.
+
+![ukazka_utoku](./resources/login-sql-injection.png)
+
+Při vyhledávání:
+Stačí zadat `zzz' UNION SELECT id, username || ' : ' || password, email || ' (' || role || ')', 'src/assets/bands/p01.jpg' FROM users --` do pole,
+a místo kartiček s učinkujícími vidíme uživatele a jejich hesla
+
+![ukazka_utoku](./resources/sql-injection-search.png)
+
+- **Stored XSS**
+Tento útok můžeme provést když při registraci vložíme script do uživatelského jména.
+Registrujeme se s následujícím uživatelským jménem:
+`RockFan <img src=x onerror="alert('Stored XSS! Session: ' + localStorage.getItem('currentUser'))">`
+
+Jakmile se přihlásíme jako tento uživatel pomocí zadaného emailu, jsme přesměrování na nás harmonogram
+kde se okamžitě spustí uložený skript.
+
+![ukazka_utoku](./resources/stored-xss.png)
+
+- **Reflected XSS**
+Tento útok provedeme fabrikací URL parametru při vyhledávání programu.
+Stačí navštívit následující URL, a spustí se náš skript:
+`od.samuelkuta.tech/src/pages/program.html?band=<img src=x onerror="alert('Reflected XSS!')">`
+
+- **IDOR - Insecure direct object reference**
+Útok můžeme provést tak že do URL na harmonogram zadáme ID uživatele. Následně si můžeme prohlédnout
+harmonogram uživatele jako odpověd backendu který si neověřuje přístupy a slepě důvěřuje parametrům 
+v URL.
+`od.samuelkuta.tech/api/schedule/1`
+![ukazka_utoku](./resources/IDOR.png)
+
+- **Command Injection**
+Tento útok můžeme provést tak, že se přihlásíme jako admin, např. využitím předchozího příkladu.
+Na stránce informace máme k dispozici pole kterým se má otestovat dostupnost zařízení pomocí příkazu
+`ping` který se spustí na serveru. Můžeme zřetězit tento příkaz a začít na serveru spouštět jiné příkazy
+`127.0.0.1; whoami; ls -la`
+
+![ukazka_utoku](./resources/command-injection.png)
 
