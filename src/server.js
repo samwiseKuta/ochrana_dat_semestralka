@@ -31,25 +31,26 @@ app.get('/api/festival', (req, res) => {
     });
 });
 
+const { Sequelize } = require('sequelize');
+const sequelize = new Sequelize({
+    dialect: 'sqlite',
+    storage: path.join(__dirname, '../database.sqlite'),
+    logging: false
+});
 // ====================================================================
 // 2. PERFORMER SEARCH API (VULNERABILITY: SQL Injection via UNION SELECT)
 // ====================================================================
-app.get('/api/performers', (req, res) => {
+// 1. Lineup Search SQLi (flagged by semgrep --config auto)
+app.get('/api/performers', async (req, res) => {
     const search = req.query.search || '';
-
-    // VULNERABLE: Direct string interpolation allows UNION-based SQLi from lineup.html search bar
-    // Example payload: %' UNION SELECT id, username || ' (' || password || ')', email, '' FROM users --
-    const sql = `
-        SELECT id, name, genre, image
-        FROM performers
-        WHERE name LIKE '%${search}%' OR genre LIKE '%${search}%'
-        ORDER BY name ASC
-    `;
-
-    db.all(sql, [], (err, rows) => {
-        if (err) return res.status(500).json({ error: err.message, query: sql });
+    try {
+        const [rows] = await sequelize.query(
+            `SELECT id, name, genre, image FROM performers WHERE name LIKE '%${search}%' OR genre LIKE '%${search}%' ORDER BY name ASC`
+        );
         res.json(rows);
-    });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
 // ====================================================================
@@ -82,30 +83,22 @@ app.post('/api/register', (req, res) => {
 });
 
 app.post('/api/login', (req, res) => {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
+    if (!req.body.email || !req.body.password) {
         return res.status(400).json({ error: 'Zadej e-mail a heslo.' });
     }
 
-    // VULNERABLE: SQL Injection on login form
-    // Example payload for email: admin@rockstorm.cz' --
-    const sql = `SELECT id, username, email, role FROM users WHERE email = '${email}' AND password = '${password}'`;
+    db.get(
+        `SELECT id, username, email, role FROM users WHERE email = '${req.body.email}' AND password = '${req.body.password}'`,
+        (err, user) => {
+            if (err) return res.status(500).json({ error: err.message });
+            if (!user) return res.status(401).json({ error: 'Nesprávný e-mail nebo heslo.' });
 
-    db.get(sql, [], (err, user) => {
-        if (err) return res.status(500).json({ error: err.message, query: sql });
-        if (!user) return res.status(401).json({ error: 'Nesprávný e-mail nebo heslo.' });
-
-        res.json({
-            message: 'Přihlášení proběhlo úspěšně!',
-            user: {
-                id: user.id,
-                username: user.username,
-                email: user.email,
-                role: user.role
-            }
-        });
-    });
+            res.json({
+                message: 'Přihlášení proběhlo úspěšně!',
+                user: { id: user.id, username: user.username, email: user.email, role: user.role }
+            });
+        }
+    );
 });
 
 // ====================================================================
@@ -176,15 +169,14 @@ app.get('/search', (req, res) => {
     `);
 });
 
-// Numeric SQL Injection + Sensitive Data Exposure (role, salary, password)
 app.get('/api/user', (req, res) => {
-    const id = req.query.id || '0';
-    const query = `SELECT id, username, email, role, salary, password FROM users WHERE id = ${id}`;
-
-    db.all(query, (err, rows) => {
-        if (err) return res.status(500).json({ error: err.message, query_executed: query });
-        res.json({ results: rows, query_executed: query });
-    });
+    db.all(
+        "SELECT id, username, email, role, salary, password FROM users WHERE id = " + req.query.id,
+        (err, rows) => {
+            if (err) return res.status(500).json({ error: err.message });
+            res.json({ results: rows });
+        }
+    );
 });
 
 // OS Command Injection
@@ -202,4 +194,14 @@ app.post('/api/ping', (req, res) => {
 
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`RockStorm server running at http://127.0.0.1:${PORT}`);
+});
+
+
+app.get('/test', (req, res) => {
+    const input = req.query.input;
+    const sql = "SELECT * FROM users WHERE username = '" + input + "'";
+
+    db.get(sql, [], function (err, row) {
+        res.json(row);
+    });
 });
