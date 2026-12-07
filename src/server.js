@@ -195,13 +195,3 @@ app.post('/api/ping', (req, res) => {
 app.listen(PORT, '127.0.0.1', () => {
     console.log(`RockStorm server running at http://127.0.0.1:${PORT}`);
 });
-
-
-app.get('/test', (req, res) => {
-    const input = req.query.input;
-    const sql = "SELECT * FROM users WHERE username = '" + input + "'";
-
-    db.get(sql, [], function (err, row) {
-        res.json(row);
-    });
-});

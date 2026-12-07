@@ -1,0 +1,7 @@
+http://od.school.samuelkuta.tech
+http://od.school.samuelkuta.tech/search?q=test
+http://od.school.samuelkuta.tech/api/performers?search=rock
+http://od.school.samuelkuta.tech/api/user?id=1
+http://od.school.samuelkuta.tech/test?input=admin
+http://od.school.samuelkuta.tech/api/schedule/1
+http://od.school.samuelkuta.tech/api/festival

@@ -1,13 +1,18 @@
 # Statická analýza zdrojového kódu pomocí nástroje [SEMGREP](https://github.com/semgrep/semgrep)
 
-Tento dokument obsahuje zprávu nástroje **SEMGREP** použitého na statickou analýzu zdrojového kódu
+Tento dokument obsahuje popsanou zprávu nástroje **SEMGREP** použitého na statickou analýzu zdrojového kódu
 [webu](od.school.samuelkuta.tech) ROCKSTORM.
 
 Zpráva popisuje nalezené zranitelnosti ve zdrojovém kódu. Zranitelnosti jsou okomentovány a je 
-navrženo řešení pro odstranění zranitelnosti.
+navrženo řešení.
 
-==================================================================================================
+Zranitelností bylo celkem nalezeno 24. Zranitelnosti jsou očíslovány, a je vždy vytažen relevantní
+úryvek ze SEMGREP zprávy. 
 
+
+!!! Celá neupravená zpráva se nachází v `reports/semgrep/report.txt`
+
+---
 
 
 ## │ 24 Code Findings │

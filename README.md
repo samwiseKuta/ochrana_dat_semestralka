@@ -13,11 +13,12 @@
 ---
 
 ## 1. Úvod
+Tento projekt se soustředí na penetrační testování webové stránky.
 
-
-!!! Toto README slouží jako popis projektu, dokumentace a návod. Pro okomentovaný výstup z automatických
+## !!!!
+Toto README slouží jako popis projektu, dokumentace a a ukázka zranitelností s návodem na útoky.
+Pro okomentovaný výstup z automatických
 skenerů navštivte soubory [SAST-report.md](./SAST-report.md) a [DAST-report.md](./DAST-report.md)
-Tato semestrální práce se soustředí na penetrační testování webové stránky.
 
 **Účel** tohoto testování je nalezení bezpečnostních hrozeb, jejich vysvětlení a následný návrh
 na napravení.
@@ -26,18 +27,28 @@ na napravení.
 zranitelnosti. Pro oba způsoby testování budou použité skenovácí nástroje
 
 
-## 2. Webová stránka
-[Testovaná stránka](http://od.school.samuelkuta.tech/src/pages/stage.html) je námi vytvořená, slouží 
-jako demo hlavního webu pro fiktivní hudebni festival [Rockstorm](http://od.school.samuelkuta.tech/src/pages/stage.html)
+## 2. Web který testujeme
+[Testovaný web](http://od.school.samuelkuta.tech/src/pages/stage.html) je námi vytvořený, slouží 
+jako demo webu pro fiktivní hudebni festival [Rockstorm](http://od.school.samuelkuta.tech/src/pages/stage.html)
 
-Web je navržen tak aby naschvál prezentoval běžné zranitelnosti. Více v sekci 4.
+Web je sestaven tak, aby prezentoval některé běžné zranitelnosti. Více v sekci 4.
 
+Screenshot domovské stránky webu:
 ![screenshot_stránky](./resources/rockstorm-screenshot.png)
 
 ### 2.1 Architektura webu
-Web se skládá z jednoduchého backendu (Express.js a SQLite) a frontendu (js/html/css).
+Web se skládá z jednoduchého backendu - [Express.js](https://expressjs.com/) a [SQLite](https://www.sqlite.org/)
+a ještě jednoduššího frontendu - js/html/css.
+
 Veškeré backend soubory se nachází v adresáři **src/** a frontend se nacházi v adresáři **public/**
 
+Web prezentuje jednoduchá data jako účinkující festivalu, rozvrh akcí a osobní harmonogramy uživatelů.
+
+Frontend se dotazuje na jednoduché endpointy které nalezneme v `src/server.js'. Tyto endpointy se
+dotazují pomocí SQL jednoduché SQLite databáze.
+
+Web obsahuje ve zdrojovém kódu několik zranitelností, od kódu zranitelného na SQL Injection nebo XSS,
+či HTML ve kterém se 'skrývá' přístup k admin uživateli.
 
 ## 3. Pentest
 Penetrační testování se bude zaměřovat na následující dvě oblasti:
@@ -49,17 +60,18 @@ hrozbě.
 K tomuto testování je potřeba mít ke zdrojovému kódu přístup a nezkoumá širší runtime context testované
 aplikace.
 
+![semgrep-screenshot](./resources/semgrep.png)
+
 
 ### 3.2. Vnější testování zranitelnosti
 Testování již běžící webové stránky z venku, tedy jestli je zranitelná vůči známým útokům v runtime
-stavu. Testování bude provedeno dvěma následujícími nástroji :
-- [nuclei](https://github.com/projectdiscovery/nuclei).
+stavu. Testování bude provedeno nástrojem [Nuclei](https://github.com/projectdiscovery/nuclei).
+
 Open-source nástroj který po spuštění pomocí definovaných předloh neboli templates zkoumá 
-zranitelnosti na cílových URL/IP adresách.
+zranitelnosti a dostupné fingerprints na cílových URL/IP adresách, a je schopný provádět i 
+takzvané *fuzz* neboli *DAST* testování pro odhalení kritických zranitelností jako SQLi, XSS a další.
 
-- [PenTest Tools Website Scanner](https://pentest-tools.com/website-vulnerability-scanning/website-scanner/scans/OCJeL1bLl0mdXpmC?view_report=true)
-Webový nástroj umožňující scan webových stránek pro nalezení zranitelností.
-
+![semgrep-screenshot](./resources/nuclei.png)
 
 ## 4. Zabudované zranitelnosti a jejich spouštění
 
