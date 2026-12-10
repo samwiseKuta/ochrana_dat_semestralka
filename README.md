@@ -1,24 +1,22 @@
-# Analýza zabezpečení webové stránky
-## Semestrální práce Ochrana dat | Varianta 1
-## Tomáš Dokoupil, Samuel Kuta
-
-## Obsah
-- [1. Introduction](#1-introduction)
-- [2. Installation](#2-installation)
-  - [2.1 Prerequisites](#21-prerequisites)
-  - [2.2 Quick Start](#22-quick-start)
-- [3. Configuration Options](#3-configuration-options)
-- [4. Frequently Asked Questions](#4-frequently-asked-questions)
-
 ---
+title: "Analýza zabezpečení webové aplikace"
+author: "Tomáš Dokoupil, Kuta Samuel"
+date: "December 2026"
+---
+# Semestrální práce Ochrana dat | Varianta 1
 
 ## 1. Úvod
-Tento projekt se soustředí na penetrační testování webové stránky.
+Tento projekt se soustředí na penetrační testování webu.
 
 ## !!!!
 Toto README slouží jako popis projektu, dokumentace a a ukázka zranitelností s návodem na útoky.
 Pro okomentovaný výstup z automatických
 skenerů navštivte soubory [SAST-report.md](./SAST-report.md) a [DAST-report.md](./DAST-report.md)
+
+Pokud čtete sjednocené PDF obsahujíčí README, DAST a SAST report, doporučujeme dokumenty projít
+jednotlivě pro srozumitelnější čtení.
+
+---
 
 **Účel** tohoto testování je nalezení bezpečnostních hrozeb, jejich vysvětlení a následný návrh
 na napravení.

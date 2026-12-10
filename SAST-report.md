@@ -1,3 +1,8 @@
+---
+title: "SAST Zpráva"
+author: "Tomáš Dokoupil, Kuta Samuel"
+date: "December 2026"
+---
 # Statická analýza zdrojového kódu pomocí nástroje [SEMGREP](https://github.com/semgrep/semgrep)
 
 Tento dokument obsahuje popsanou zprávu nástroje **SEMGREP** použitého na statickou analýzu zdrojového kódu
@@ -35,6 +40,7 @@ Následující zranitelnosti se týkájí backend kódu aplikace. Relevantní so
             6┆ const app = express();
 
 ```
+
 ### Popis
 Riziko této zranitelnosti je v tom, že backend neověřuje z jaké domény přichází request a slepě 
 důvěřuje headers v přichozím requestu. Pokud server požaduje pro změnu dat např. session_id header
@@ -172,6 +178,7 @@ s použitím *prepared statement* pro ošetření, kde místo přímého vložen
 ### Popis
 Tato zranitelnost vzniká přímým vkládáním dat od uživatele do HTML v odpovědi serveru....
 Pokud uživatel či útočník v datech pošle script, hrozí spuštění tohoto cizího skriptu.
+
 ### Řešení
 Napřiklad ošetřením dat od uživatele před vložením do HTML odpovědi následujícím skriptem:
 ```
@@ -224,6 +231,7 @@ Napřiklad ošetřením dat od uživatele před vložením do HTML odpovědi ná
 Tato zranitelnost vzniká pokud spouštíme na serveru konzolový příkaz přímo z neošetřených dat
 od uživatele. Uživatel či útočník může takto přikáz zřetězit a spouštět na serveru příkazy které by
 neměl.
+
 ### Řešení
 Místo přímo vkládání uživatelských dat do shellu můžeme napřiklád použít execFile který veškerá
 data od uživatele bude brát jako jeden parametr pro náš příkaz a nebude možné řetězit příkazy.
@@ -269,6 +277,7 @@ Nálsedující zranitelnost se nachází na každé HTML stránce kde je potřeb
 Chybí atribut s ověřovacím hashem pro integritu příchozího souboru. Pokud je tato cizí CDN podlehne
 útoku a očekávaný soubor je upraven na škodlivý nebo je po cestě ke klientovi upraven na škodlivý, 
 tak se může opět spustit cizí škodlivý skript.
+
 ### Řešení 
 Přidat integritní hash od provozovatele CDN podle kterého si browser soubor vždy ověří než ho načte
 ```
